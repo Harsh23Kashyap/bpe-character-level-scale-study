@@ -1,0 +1,12 @@
+# Ideas
+
+## Candidates
+1. Bits per byte instead of per-token perplexity for Table 3. Idea: per-token perplexity divides by token count, and character level uses about 5 times as many tokens (median ratio 5.06 on the development slice), so a length-free measure might reverse the ordering. Dropped before the seal: on the development slice character level is already worse per token (30 of 30 prompts), so there is no ordering left to reverse at 0.5B, and the outcome was visible before registration (median difference 13.0 bits per byte).
+2. Scale dependence of the character-level gap. Idea: Table 3 needs a 7B model to score character-level prompts at a lower per-token perplexity than standard ones, while the 0.5B model scores them about 6.5 nats per token worse. If larger models learn to follow spelled-out words inside the prompt, the gap should shrink from 0.5B to 1.5B, and the shrink should sit in word-internal characters. Kept.
+3. Merge-shuffle semantics. Idea: applying shuffled merges once each in list order breaks more merges than ranking them and letting a child merge fire when its parents exist, which may explain our Edit of 0.857 against the paper's 0.959. Kept as a secondary note, not tested here.
+
+## Novelty check
+Not searched (quick depth). Closest paper met in the reading: Cao and Rimell (2021), "You should evaluate your language model on marginal likelihood over tokenisations" (EMNLP 2021), cited in the chosen paper's related work. It is about scoring over many segmentations, not about how the score of one non-standard segmentation changes with model size, so candidate 2 is not shown to be new; it is only not done in the chosen paper.
+
+## Chosen hypothesis
+Candidate 2. Mechanism: a model scores a character-level prompt badly when it puts its probability on multi-character continuations inside a word; a larger model of the same family, reading the same spelled-out context, puts more probability on the single next character. Prediction: the per-prompt gap, log per-token perplexity of character level minus that of standard, is smaller at Qwen2-1.5B-Instruct than at Qwen2-0.5B-Instruct by more than 0.25 nats (median, 95% bootstrap interval below minus 0.25), and the drop in word-internal character NLL is larger than the drop in word-initial character NLL. Outcomes that can be told apart: shrink with the mechanism (supported), shrink without it (gap moves for another reason), tie within plus or minus 0.25 nats, growth (refuted).

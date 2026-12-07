@@ -1,0 +1,13 @@
+started 2026-12-02T02:23:56+0530
+0 181.353  W1202 02:25:06.625000 47495 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/338 [00:03<18:02,  3.21s/it]
+Loading weights:  65%|██████▍   | 219/338 [00:03<00:01, 86.33it/s]
+Loading weights:  78%|███████▊  | 265/338 [00:04<00:00, 81.66it/s]
+Loading weights:  87%|████████▋ | 293/338 [00:04<00:00, 87.40it/s]
+Loading weights:  97%|█████████▋| 327/338 [00:04<00:00, 100.21it/s]
+Loading weights: 100%|██████████| 338/338 [00:04<00:00, 74.20it/s] 
+
+exit_code 0
+finished 2026-12-02T02:27:55+0530

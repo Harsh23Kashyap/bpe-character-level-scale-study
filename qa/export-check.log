@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/prompt-2403.00236v1.json"
+exit 0
+export check PASS 2403.00236v1
+

@@ -1,0 +1,52 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && P=. && python3 -m prt heavy -- $P/environment/.venv/bin/python $P/scripts/with_receipt.py $P/results/receipts/extension-0.5B.json.gz -- $P/environment/.venv/bin/python $P/scripts/run_extension.py 0.5B && python3 -m prt heavy -- $P/environment/.venv/bin/python $P/scripts/with_receipt.py $P/results/receipts/extension-1.5B.json.gz -- $P/environment/.venv/bin/python $P/scripts/run_extension.py 1.5B && $P/environment/.venv/bin/python $P/scripts/analyze_extension.py && $P/environment/.venv/bin/python $P/scripts/sign_floor.py",
+ "started": "2026-12-02T02:18:06+0530",
+ "finished": "2026-12-02T02:28:17+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/0.5B/per_prompt.jsonl",
+  "results/extension/0.5B/progress.jsonl",
+  "results/extension/1.5B/per_prompt.jsonl",
+  "results/extension/1.5B/progress.jsonl",
+  "results/extension/analysis.json",
+  "results/amendment-1/sign_floor.json",
+  "results/extension/logs/extension-0.5B.outer.log",
+  "results/extension/logs/extension-1.5B.outer.log",
+  "results/extension/logs/analysis.log",
+  "results/amendment-1/sign_floor.log"
+ ],
+ "receipts": 2,
+ "steps": [
+  {"step": "run 0.5B", "receipt": "results/receipts/extension-0.5B.json.gz", "queued": "2026-12-02T02:18:06+0530", "finished": "2026-12-02T02:23:23+0530", "exit_code": 0, "receipt_seconds": 130.317, "prompts": 30},
+  {"step": "run 1.5B", "receipt": "results/receipts/extension-1.5B.json.gz", "queued": "2026-12-02T02:23:56+0530", "finished": "2026-12-02T02:27:55+0530", "exit_code": 0, "receipt_seconds": 181.353, "prompts": 30},
+  {"step": "sealed analysis", "started": "2026-12-02T02:28:09+0530", "exit_code": 0, "output": "results/extension/analysis.json"},
+  {"step": "AMENDMENT-1 sign floor", "started": "2026-12-02T02:28:17+0530", "exit_code": 0, "output": "results/amendment-1/sign_floor.json"}
+ ],
+ "seal_check_before_runs": "integrity.check_seal returned no changes at 02:16; each run_extension.py call checked it again",
+ "model_inputs": {
+  "Qwen2-0.5B-Instruct@c540970f9e29518b1d8f06ab8b24cba66ad77b6d": "already in the shared cache from the baseline stage",
+  "Qwen2-1.5B-Instruct@2ebb13f1f55edeb5bd4b108d0ad589397a6ee4ac": "downloaded 02:17 to 02:23 with the PROTOCOL.md Unrun command; model.safetensors 3087467144 bytes, sha256 302e327795994403cb1e3cb6a3345c76b246b894d14078c936b570c83a4e9057, equal to the Hugging Face LFS oid at that revision; tokenizer.json sha256 equal to the sealed hash"
+ },
+ "result_sha256": {
+  "results/extension/0.5B/per_prompt.jsonl": "73a2f513d8e09b656628a40199585d2a573665b7355e8b31474c06a2378e72cb",
+  "results/extension/1.5B/per_prompt.jsonl": "297b7ad87e16a414f9b4336ab10a749c87842bd442286a4032d03cb8ff6ec018",
+  "results/extension/analysis.json": "9d9af9c3a196f0aeaf95d7f49636f752bae07622e657015305e2c436dc123a4a",
+  "results/amendment-1/sign_floor.json": "20f8f64e8a4c146a1a3160baa9b94c782a233e1eb76d3c37b0b95886e9ff694e"
+ },
+ "primary_result": {
+  "endpoint": "median over 30 prompts of delta = g(1.5B) minus g(0.5B), g = log per-token perplexity of character level minus standard",
+  "median_nats": 0.6218496257654964,
+  "ci95_bootstrap": [0.47061519786573935, 0.7319216556333883],
+  "deltas_positive_of_30": 26,
+  "verdict": "grows",
+  "target": "upper bound below -0.25 nats",
+  "target_met": false
+ },
+ "mechanism_result": {
+  "median_internal_minus_initial_drop": -0.5562946589944453,
+  "ci95_bootstrap": [-0.7045343907764973, -0.43574158076622477],
+  "positive_of_30": 3,
+  "verdict": "not supported"
+ }
+}

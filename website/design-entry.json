@@ -1,0 +1,9 @@
+{
+ "slug": "study-118",
+ "institution": "Georgia Tech",
+ "area": "natural language processing: BPE tokenization without merge lists",
+ "accent": "#224477",
+ "type_pairing": "Marion headings / Seravek text and controls / PT Mono figures",
+ "archetype": "galley proof split: question, paper result and one action on the left, a proof slip with one saved prompt on the right",
+ "signature": "type-sort rows: one sort per token for each encoder of the chosen prompt, so character level's one-byte sorts set a galley several times longer than standard's merged sorts"
+}

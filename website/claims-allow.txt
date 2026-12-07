@@ -1,0 +1,7 @@
+# Structural numbers in the built pages that are not results.
+# 2025: publication year in the paper citation (EMNLP 2025).
+2025
+# 4.0: license version in "CC BY 4.0" (paper and the unslop design method).
+4.0
+# 2.0: license version in "Apache License 2.0" (Qwen2 models).
+2.0

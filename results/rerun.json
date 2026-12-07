@@ -1,0 +1,69 @@
+{
+ "label": "clean rerun",
+ "environment": "the same locked environment (environment/.venv from environment/uv.lock, no rebuild); python -B with PYTHONDONTWRITEBYTECODE=1 and PYTHONPYCACHEPREFIX at an empty path, so no existing bytecode is read or written; HF_HOME and XDG_CACHE_HOME at empty paths; HF_HUB_OFFLINE=1 and TRANSFORMERS_OFFLINE=1; models read from the same local snapshots",
+ "commands": [
+  "cd ../../toolkit && P=. && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=$P/results/rerun/no-pycache HF_HOME=$P/results/rerun/empty-hf-home XDG_CACHE_HOME=$P/results/rerun/empty-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $P/environment/.venv/bin/python -B $P/scripts/with_receipt.py $P/results/rerun/receipts/rerun-0.5B.json.gz -- $P/environment/.venv/bin/python -B $P/scripts/rerun_clean.py run 0.5B",
+  "cd ../../toolkit && P=. && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=$P/results/rerun/no-pycache HF_HOME=$P/results/rerun/empty-hf-home XDG_CACHE_HOME=$P/results/rerun/empty-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $P/environment/.venv/bin/python -B $P/scripts/with_receipt.py $P/results/rerun/receipts/rerun-1.5B.json.gz -- $P/environment/.venv/bin/python -B $P/scripts/rerun_clean.py run 1.5B",
+  "P=. && /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=$P/results/rerun/no-pycache HF_HOME=$P/results/rerun/empty-hf-home XDG_CACHE_HOME=$P/results/rerun/empty-cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 $P/environment/.venv/bin/python -B $P/scripts/rerun_clean.py analyze",
+  "python3 -B validate/compare_rerun.py"
+ ],
+ "methods_rerun": [
+  "standard",
+  "character_level",
+  "left_to_right (control)",
+  "sealed analysis",
+  "AMENDMENT-1 sign floor"
+ ],
+ "rerun_directory": "results/rerun/results/",
+ "compared": [
+  "results/extension/0.5B/per_prompt.jsonl: arxiv_id order, category, n_bytes, encoders.<all 3>.n_tokens, encoders.<all 3>.total_nats, encoders.character_level.mean_nll_word_initial and mean_nll_word_internal",
+  "results/extension/1.5B/per_prompt.jsonl: arxiv_id order, category, n_bytes, encoders.<all 3>.n_tokens, encoders.<all 3>.total_nats, encoders.character_level.mean_nll_word_initial and mean_nll_word_internal",
+  "analysis.json primary.verdict",
+  "sign_floor.json protocol_verdict",
+  "mechanism verdict"
+ ],
+ "excluded_fields": [
+  "seconds (per_prompt.jsonl and progress.jsonl)"
+ ],
+ "tolerances": {
+  "total_nats and the two mean NLL fields": "0.0001 relative (PROTOCOL.md, Rerun tolerance)",
+  "ids, order, category, n_bytes, n_tokens, verdicts": "exact"
+ },
+ "values_compared": 180,
+ "max_relative_difference": {
+  "0.5B/standard/total_nats": 0.0,
+  "0.5B/character_level/total_nats": 0.0,
+  "0.5B/character_level/mean_nll_word_initial": 0.0,
+  "0.5B/character_level/mean_nll_word_internal": 0.0,
+  "0.5B/left_to_right/total_nats": 0.0,
+  "1.5B/standard/total_nats": 0.0,
+  "1.5B/character_level/total_nats": 0.0,
+  "1.5B/character_level/mean_nll_word_initial": 0.0,
+  "1.5B/character_level/mean_nll_word_internal": 0.0,
+  "1.5B/left_to_right/total_nats": 0.0
+ },
+ "verdicts": {
+  "primary_protocol_verdict": {
+   "sealed run": "grows",
+   "rerun": "grows",
+   "rerun recomputed by validator": "grows"
+  },
+  "primary_interval_verdict": {
+   "sealed run": "grows",
+   "rerun": "grows"
+  },
+  "mechanism_verdict": {
+   "sealed run": "not supported",
+   "rerun": "not supported"
+  }
+ },
+ "rerun_primary": {
+  "median": 0.6218496257654964,
+  "ci95_bootstrap": [
+   0.47061519786573935,
+   0.7319216556333883
+  ]
+ },
+ "matched": true,
+ "differences": []
+}

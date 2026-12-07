@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Merge lists and character-level prompts: an independent study</title>
+  <meta name="description" content="An independent re-measurement of the prompt metrics in Train It and Forget It (Sawada and Goyal), with one question about model size and a prompt explorer.">
+  <script type="module" crossorigin src="/bpe-character-level-scale-study/assets/main-vj3a4x8A.js"></script>
+  <link rel="stylesheet" crossorigin href="/bpe-character-level-scale-study/assets/main-BCj9JhzT.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">Merge lists and character-level prompts</p>
+    <p class="masthead-note">An independent study of a tokenization paper</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the claims and the prompt explorer cannot be shown. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="first" aria-labelledby="question">
+        <div class="lede">
+          <p class="byline">Sawada and Goyal, EMNLP 2025, read and re-measured</p>
+          <h1 id="question">Can a BPE language model read prompts that were encoded without its merge list?</h1>
+          <h2 class="lede-h">What the paper showed</h2>
+          <p>A BPE tokenizer ships with a vocabulary and a merge list. The paper ran Qwen2-7B-Instruct, trained with the merge list, on prompts encoded by algorithms that never consult it. Encoders that do not target the merge list, left to right and maximal compression, stayed close to the standard encoder on most multiple choice, translation and open-ended generation scores. Encoders that damage or bypass the merge list, such as merge shuffle, random deletion and character level, lost the most on open-ended generation.</p>
+          <h2 class="lede-h">What this study asked</h2>
+          <p>We re-measured the paper's prompt metrics on public arXiv prompts with smaller Qwen2 models whose tokenizer file is byte-identical to the paper's, then asked one question sealed before the run: does the character-level perplexity gap shrink from Qwen2-0.5B-Instruct to Qwen2-1.5B-Instruct?</p>
+          <p class="actions"><a class="action" href="#explorer">Open the prompt explorer</a></p>
+        </div>
+        <aside class="slip" aria-labelledby="slip-title">
+          <h2 id="slip-title">A saved example</h2>
+          <p class="slip-id mono" id="slip-id"></p>
+          <p class="slip-text" id="slip-text"></p>
+          <dl class="pair-list slip-counts" id="slip-counts"></dl>
+          <p class="slip-note">Counts from the saved evaluation run. The explorer shows this prompt at both model sizes.</p>
+        </aside>
+      </section>
+
+      <section class="band" id="paper" aria-labelledby="paper-title">
+        <h2 id="paper-title">The paper: merge-list-free encoding with Qwen2-7B-Instruct</h2>
+        <div class="cols">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Published merge lists can leak information about the data a tokenizer was trained on. The paper asks whether a model trained with merge-list BPE can be run with an encoder that never uses the merge list, and how much its downstream performance changes when only the prompt is encoded that way.</p>
+            <h3>The method in plain terms</h3>
+            <ul class="terms">
+              <li><span class="term">Standard</span> applies the merges found in a word in merge-list order.</li>
+              <li><span class="term">Left to right</span> repeatedly takes the longest vocabulary entry that starts the rest of the word.</li>
+              <li><span class="term">Maximal compression</span> picks the fewest vocabulary entries that spell the word.</li>
+              <li><span class="term">Character level</span> splits each word into single characters, so it needs no merges at all.</li>
+              <li><span class="term">Merge shuffle, truncation and random deletion</span> keep the merge list but reorder or remove parts of it.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What it measured</h3>
+            <p>Downstream scores on multiple choice questions (ARC, MMLU), translation (WMT, COMET) and open-ended generation (MAUVE on S2ORC prompts), and prompt metrics in Table 3: how far each alternative encoding sits from the standard one (Jaccard, Levenshtein, normalized edit distance) and the model's perplexity on the encoded prompt.</p>
+            <p>No code was released. Every encoder here is a separate implementation written for this study.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="reproduction" aria-labelledby="repro-title">
+        <h2 id="repro-title">Reproduction: Table 3 metrics with Qwen2-0.5B-Instruct on 30 development prompts, against the paper's Qwen2-7B-Instruct on S2ORC</h2>
+        <p class="setting">Our setup differs from the paper's in model size, prompt set and perplexity definition, which the paper does not state. Where our numbers differ from the paper's, these differences in setup are the first explanation to check; nothing here was run at 7B.</p>
+        <div class="claims">
+          <p class="claim" data-claim="C8"></p>
+          <p class="claim" data-claim="C7"></p>
+          <p class="claim" data-claim="C12"></p>
+        </div>
+        <details>
+          <summary>How the reproduction was run</summary>
+          <p>The development prompts are the first five sentences of March 2024 arXiv abstracts. Each prompt was encoded with every encoder, compared token by token with the standard encoding, and scored by Qwen2-0.5B-Instruct on CPU in float32 after one start token. Per-token perplexity is the exponential of total negative log likelihood over the token count.</p>
+        </details>
+      </section>
+
+      <section class="band" id="extension" aria-labelledby="ext-title">
+        <h2 id="ext-title">Extension: from Qwen2-0.5B-Instruct to Qwen2-1.5B-Instruct on 30 evaluation prompts</h2>
+        <p class="setting">The question and its target were sealed before the evaluation run. For each prompt, the gap is the log per-token perplexity of the character-level encoding minus that of the standard encoding, under the same model. Both sizes are far below the paper's 7B model.</p>
+        <h3>Evaluation prompts</h3>
+        <div class="claims">
+          <p class="claim" data-claim="C13"></p>
+        </div>
+        <h3>Result at both sizes</h3>
+        <div class="claims">
+          <p class="claim" data-claim="C1"></p>
+          <p class="claim" data-claim="C2"></p>
+          <p class="claim" data-claim="C3"></p>
+          <p class="claim" data-claim="C4"></p>
+        </div>
+        <h3>Control at both sizes: left to right encoding</h3>
+        <div class="claims">
+          <p class="claim" data-claim="C5"></p>
+        </div>
+        <h3>Mechanism check at both sizes: word-initial against word-internal characters</h3>
+        <div class="claims">
+          <p class="claim" data-claim="C6"></p>
+        </div>
+        <h3>Checks on the extension numbers</h3>
+        <div class="claims">
+          <p class="claim" data-claim="C10"></p>
+          <p class="claim" data-claim="C11"></p>
+          <p class="claim" data-claim="C9"></p>
+        </div>
+        <details>
+          <summary>How the extension was run</summary>
+          <p>Both models read the same 30 evaluation prompts, 5 from each of 6 arXiv categories, disjoint from the development prompts. The runs went through a locked environment with one receipt each. The verdict uses a percentile bootstrap interval for the median change and the protocol's sign floor.</p>
+        </details>
+      </section>
+
+      <section class="band explorer" id="explorer" aria-labelledby="explorer-title">
+        <h2 id="explorer-title">Prompt explorer: the 30 evaluation prompts with Qwen2-0.5B-Instruct and Qwen2-1.5B-Instruct</h2>
+        <p class="setting">Pick a prompt, inspect its saved numbers at both sizes, compare character level or the left to right control against standard, and export the record. Every value comes from the validated run files.</p>
+        <div class="explorer-grid">
+          <div class="controls">
+            <label for="case">Prompt</label>
+            <select id="case"></select>
+            <div class="stepper">
+              <button id="prev" type="button" class="quiet">Previous</button>
+              <button id="next" type="button" class="quiet">Next</button>
+            </div>
+            <fieldset class="compare">
+              <legend>Compare with standard</legend>
+              <label class="choice"><input type="radio" name="compare" id="cmp-char" value="character_level"> Character level</label>
+              <label class="choice"><input type="radio" name="compare" id="cmp-l2r" value="left_to_right"> Left to right (control)</label>
+            </fieldset>
+            <div class="playback">
+              <button id="play" type="button" class="quiet">Play through all prompts</button>
+              <button id="pause" type="button" class="quiet">Pause</button>
+              <p id="playstate" class="playstate" aria-live="polite">Playback stopped</p>
+              <p id="motion-note" class="playstate" hidden>Playback is off because reduced motion is set. Use Previous and Next to step through the prompts.</p>
+            </div>
+            <button id="export" type="button" class="primary">Export this prompt record</button>
+            <p class="export-note">The export is a JSON record of this prompt with the package version, the data hash and the claim ids it supports. The bundled checker, website/tools/check_export.py, compares it with the saved data.</p>
+          </div>
+          <div class="evidence" aria-live="polite">
+            <h3 id="case-id" class="mono"></h3>
+            <p id="case-meta" class="case-meta"></p>
+            <p id="case-text" class="case-text"></p>
+            <p class="scroll-note" id="table-note" hidden>Scroll sideways for the full table</p>
+            <div class="scroll-region" role="region" aria-label="Saved numbers for this prompt" tabindex="0" data-note="table-note">
+              <table id="case-table"></table>
+            </div>
+            <dl class="pair-list case-gap" id="case-gap"></dl>
+            <h4>Tokens for this prompt, one sort per token</h4>
+            <p class="scroll-note" id="sorts-note" hidden>Scroll sideways for the full drawing</p>
+            <div class="scroll-region sorts" role="region" aria-label="Token counts drawn as type sorts" tabindex="0" id="sorts" data-note="sorts-note"></div>
+          </div>
+        </div>
+        <h3 id="chart-title">Gap at each size for all 30 prompts</h3>
+        <p class="chart-key"><span class="key-open"></span> Qwen2-0.5B-Instruct <span class="key-fill"></span> Qwen2-1.5B-Instruct, rows sorted by change, chosen prompt in blue</p>
+        <p class="scroll-note" id="chart-note" hidden>Scroll sideways for the full chart</p>
+        <div class="scroll-region chart" role="region" aria-labelledby="chart-title" tabindex="0" id="chart" data-note="chart-note"></div>
+        <p id="chart-summary" class="chart-summary"></p>
+        <details>
+          <summary>How the explorer works</summary>
+          <p>The page loads one data file built from the validated per-prompt results; a build check compares every field back to those files and to the medians in the analysis. The gap shown is the natural log of per-token perplexity for the compared encoder minus standard. The type sorts show token counts only; token boundaries are not drawn.</p>
+        </details>
+      </section>
+
+      <section class="band" id="more" aria-labelledby="more-title">
+        <h2 id="more-title">Methods, evidence and sources</h2>
+        <details id="methods">
+          <summary>Methods and limits, and what was not run</summary>
+          <p>Two model sizes give the direction of a change and cannot show a trend, and neither is the paper's 7B model. The paper does not state its perplexity normalization or conditioning, so another definition could order the encoders differently. The paper's S2ORC prompts are not released; ours are arXiv abstract sentences, with no cluster adjustment across categories. The validator did not check per-token values, which were not stored.</p>
+          <div class="claims">
+            <p class="claim" data-claim="C14"></p>
+            <p class="claim" data-claim="C15"></p>
+          </div>
+        </details>
+        <details id="evidence">
+          <summary>Evidence for every claim</summary>
+          <ol class="evidence-list" id="evidence-list"></ol>
+        </details>
+        <details id="sources">
+          <summary>Sources and licenses</summary>
+          <ul class="sources">
+            <li>Paper: Sawada and Goyal, "Train It and Forget It: Merge Lists are Unnecessary for BPE Inference in Language Models", EMNLP 2025, <a href="https://aclanthology.org/2025.emnlp-main.1775/">ACL Anthology</a> and <a href="https://arxiv.org/abs/2508.06621v1">arXiv</a>, both CC BY 4.0.</li>
+            <li>Prompts: arXiv abstracts from March 2024 through the arXiv API, metadata released under CC0.</li>
+            <li>Models: Qwen2-0.5B-Instruct and Qwen2-1.5B-Instruct from Hugging Face, Apache License 2.0.</li>
+            <li>Design method: unslop by Damir Sokolovsky, CC BY 4.0, credited in THIRD_PARTY_NOTICES.md.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Train It and Forget It: Merge Lists are Unnecessary for BPE Inference in Language Models"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/bpe-character-level-scale-study">Source and supplied research evidence</a></p></body>
+</html>

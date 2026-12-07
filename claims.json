@@ -1,0 +1,238 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Across 30 arXiv prompts, the character-level perplexity gap grew from Qwen2-0.5B-Instruct to Qwen2-1.5B-Instruct: median change +0.622 nats per token (95% interval 0.471 to 0.732).",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/analysis.json#/primary/median",
+    "results/extension/analysis.json#/primary/ci95_bootstrap",
+    "results/extension-validation.json#/recomputed/primary_endpoint",
+    "results/rerun.json#/rerun_primary"
+   ],
+   "display_values": [
+    "30",
+    "0.622",
+    "95%",
+    "0.471",
+    "0.732",
+    "0.5",
+    "1.5"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "26 of 30 prompts had a positive change and 4 of 30 a negative one (two-sided sign test p = 6e-5), meeting the protocol's sign floor of 21 of 30.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-1/sign_floor.json#/delta_positive",
+    "results/amendment-1/sign_floor.json#/sign_test_p_two_sided",
+    "results/extension-validation.json#/recomputed/delta_positive"
+   ],
+   "display_values": [
+    "26",
+    "30",
+    "4",
+    "6e-5",
+    "21"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The sealed target, an interval upper bound below -0.25 nats, was missed: the verdict is that the gap grows, and the hypothesis that it shrinks is not supported.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/amendment-1/sign_floor.json#/protocol_verdict",
+    "results/extension-validation.json#/recomputed/protocol_verdict"
+   ],
+   "display_values": [
+    "0.25"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The median gap was 6.41 nats at 0.5B and 6.86 nats at 1.5B, and 0 of 30 prompts scored lower with character level than with standard at 1.5B.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/analysis.json#/gap_char_0.5B_median",
+    "results/extension/analysis.json#/gap_char_1.5B_median",
+    "results/extension/analysis.json#/share_gap_below_zero_1.5B",
+    "results/extension-validation.json#/recomputed/gap_char_1.5B_median"
+   ],
+   "display_values": [
+    "6.41",
+    "0.5",
+    "6.86",
+    "1.5",
+    "0",
+    "30"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Control: left to right encoding, with about the same token count as standard on the 30 development prompts (163.6 against 163.9 tokens), changed by a median of +0.008 nats (95% interval -0.024 to 0.023), inside the 0.25 nat margin.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/analysis.json#/control_left_to_right_delta",
+    "results/extension-validation.json#/recomputed/control_median",
+    "results/baseline/summary.json#/table3_means/left_to_right/n_tokens"
+   ],
+   "display_values": [
+    "163.6",
+    "163.9",
+    "0.008",
+    "95%",
+    "0.024",
+    "0.023",
+    "0.25",
+    "30"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The proposed mechanism was not supported: word-internal characters gained less from the larger model than word-initial ones, median difference -0.556 nats (95% interval -0.705 to -0.436), positive for 3 of 30 prompts.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/analysis.json#/mechanism_internal_minus_initial_drop",
+    "results/extension-validation.json#/recomputed/mechanism_median",
+    "results/extension-validation.json#/recomputed/mechanism_verdict"
+   ],
+   "display_values": [
+    "0.556",
+    "95%",
+    "0.705",
+    "0.436",
+    "3",
+    "30"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "On 30 development prompts, Qwen2-0.5B-Instruct gave character-level prompts a mean per-token perplexity of 15,046.68 against 21.93 for standard, higher on 30 of 30 prompts; Table 3 of the paper reports 58.212 against 83.798 with Qwen2-7B-Instruct on 5,899 S2ORC prompts.",
+   "label": "actual local execution",
+   "cited": "58.212, 83.798 and 5,899 are quoted from Table 3 of arXiv 2508.06621v1 (source bundle data/experimental_results/prompt-metrics.tex), not measured here",
+   "evidence": [
+    "results/baseline/summary.json#/table3_means/character_level/per_token_ppl",
+    "results/baseline/summary.json#/table3_means/standard/per_token_ppl",
+    "results/baseline/summary.json#/per_token_log_ppl_char_minus_standard/share_negative",
+    "BASELINE_FIDELITY.md",
+    "SOURCES.md"
+   ],
+   "display_values": [
+    "30",
+    "0.5",
+    "15,046.68",
+    "21.93",
+    "58.212",
+    "83.798",
+    "7",
+    "5,899"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Against Table 3's distance columns, 7 of 8 value checks fell within tolerance and 3 of 3 orderings held; Merge Shuffle Edit was 0.857 against the paper's 0.959.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/summary.json#/table3_means/merge_shuffle/edit",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "3",
+    "7",
+    "8",
+    "0.857",
+    "0.959"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The sealed analysis script left out the protocol's sign floor; an amendment written before any evaluation score was read applies it, and the verdict is unchanged.",
+   "label": "actual local execution",
+   "evidence": [
+    "AMENDMENT-1.md",
+    "results/amendment-1/sign_floor.json#/sealed_script_verdict",
+    "results/amendment-1/sign_floor.json#/protocol_verdict"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C10",
+   "text": "A separately written validator recomputed the results from the raw run files: 37 of 37 checks passed and 9 of 9 planted corruptions were rejected.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "37",
+    "9"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A clean rerun reproduced 180 of 180 total NLL values exactly, with the same primary and mechanism verdicts.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/values_compared",
+    "results/rerun.json#/max_relative_difference",
+    "results/rerun.json#/matched",
+    "results/rerun.json#/verdicts"
+   ],
+   "display_values": [
+    "180"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The separately written merge encoder matched the Hugging Face encoder on 33 of 33 test texts.",
+   "label": "actual local execution",
+   "evidence": [
+    "tests/test_bpe_study.py"
+   ],
+   "display_values": [
+    "33"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The evaluation cohort was 30 prompts, the first five sentences of March 2024 arXiv abstracts (CC0 metadata), 5 in each of 6 categories, fixed before the seal.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/freeze.json",
+    "data/prompts.jsonl"
+   ],
+   "display_values": [
+    "30",
+    "2024",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "The 7B model, the S2ORC prompts, the truncation and random deletion rows and the downstream tasks were not run.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "GAP.md"
+   ],
+   "display_values": [
+    "7"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Per-category medians and bits per byte medians from the protocol's secondary measures are unrun.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/extension/analysis.json"
+   ],
+   "display_values": []
+  }
+ ]
+}

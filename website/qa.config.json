@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["bpe-merge-study-prefs"],
+  "steps": [
+    {"name": "choose a prompt", "actions": [{"select": ["#case", "7"]}], "expect": [{"text": ["#case-id", "arXiv 2403\\.\\d+v\\d"]}, {"count": ["#case-table tbody tr", 3]}]},
+    {"name": "compare the left to right control", "actions": [{"click": "#cmp-l2r"}], "expect": [{"text": ["#chart-summary", "left to right gap"]}, {"text": ["#case-table tr.is-compared th", "Left to right"]}]},
+    {"name": "step to the next prompt", "actions": [{"click": "#next"}], "expect": [{"text": ["#case-meta", "bytes"]}, {"count": ["#chart svg circle", 60]}]},
+    {"name": "back to character level", "actions": [{"click": "#cmp-char"}], "expect": [{"text": ["#chart-summary", "character level gap"]}, {"count": ["#sorts svg", 3]}]},
+    {"name": "open methods and limits", "actions": [{"click": "#methods summary"}], "expect": [{"visible": "#methods p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#motion-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

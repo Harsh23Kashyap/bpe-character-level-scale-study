@@ -1,0 +1,2076 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Across 30 arXiv prompts, the character-level perplexity gap grew from Qwen2-0.5B-Instruct to Qwen2-1.5B-Instruct: median change +0.622 nats per token (95% interval 0.471 to 0.732).",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/analysis.json#/primary/median",
+    "results/extension/analysis.json#/primary/ci95_bootstrap",
+    "results/extension-validation.json#/recomputed/primary_endpoint",
+    "results/rerun.json#/rerun_primary"
+   ],
+   "display_values": [
+    "30",
+    "0.622",
+    "95%",
+    "0.471",
+    "0.732",
+    "0.5",
+    "1.5"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "26 of 30 prompts had a positive change and 4 of 30 a negative one (two-sided sign test p = 6e-5), meeting the protocol's sign floor of 21 of 30.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amendment-1/sign_floor.json#/delta_positive",
+    "results/amendment-1/sign_floor.json#/sign_test_p_two_sided",
+    "results/extension-validation.json#/recomputed/delta_positive"
+   ],
+   "display_values": [
+    "26",
+    "30",
+    "4",
+    "6e-5",
+    "21"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The sealed target, an interval upper bound below -0.25 nats, was missed: the verdict is that the gap grows, and the hypothesis that it shrinks is not supported.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/amendment-1/sign_floor.json#/protocol_verdict",
+    "results/extension-validation.json#/recomputed/protocol_verdict"
+   ],
+   "display_values": [
+    "0.25"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The median gap was 6.41 nats at 0.5B and 6.86 nats at 1.5B, and 0 of 30 prompts scored lower with character level than with standard at 1.5B.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/analysis.json#/gap_char_0.5B_median",
+    "results/extension/analysis.json#/gap_char_1.5B_median",
+    "results/extension/analysis.json#/share_gap_below_zero_1.5B",
+    "results/extension-validation.json#/recomputed/gap_char_1.5B_median"
+   ],
+   "display_values": [
+    "6.41",
+    "0.5",
+    "6.86",
+    "1.5",
+    "0",
+    "30"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Control: left to right encoding, with about the same token count as standard on the 30 development prompts (163.6 against 163.9 tokens), changed by a median of +0.008 nats (95% interval -0.024 to 0.023), inside the 0.25 nat margin.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/analysis.json#/control_left_to_right_delta",
+    "results/extension-validation.json#/recomputed/control_median",
+    "results/baseline/summary.json#/table3_means/left_to_right/n_tokens"
+   ],
+   "display_values": [
+    "163.6",
+    "163.9",
+    "0.008",
+    "95%",
+    "0.024",
+    "0.023",
+    "0.25",
+    "30"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The proposed mechanism was not supported: word-internal characters gained less from the larger model than word-initial ones, median difference -0.556 nats (95% interval -0.705 to -0.436), positive for 3 of 30 prompts.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension/analysis.json#/mechanism_internal_minus_initial_drop",
+    "results/extension-validation.json#/recomputed/mechanism_median",
+    "results/extension-validation.json#/recomputed/mechanism_verdict"
+   ],
+   "display_values": [
+    "0.556",
+    "95%",
+    "0.705",
+    "0.436",
+    "3",
+    "30"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "On 30 development prompts, Qwen2-0.5B-Instruct gave character-level prompts a mean per-token perplexity of 15,046.68 against 21.93 for standard, higher on 30 of 30 prompts; Table 3 of the paper reports 58.212 against 83.798 with Qwen2-7B-Instruct on 5,899 S2ORC prompts.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/summary.json#/table3_means/character_level/per_token_ppl",
+    "results/baseline/summary.json#/table3_means/standard/per_token_ppl",
+    "results/baseline/summary.json#/per_token_log_ppl_char_minus_standard/share_negative",
+    "BASELINE_FIDELITY.md",
+    "SOURCES.md"
+   ],
+   "display_values": [
+    "30",
+    "0.5",
+    "15,046.68",
+    "21.93",
+    "58.212",
+    "83.798",
+    "7",
+    "5,899"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Against Table 3's distance columns, 7 of 8 value checks fell within tolerance and 3 of 3 orderings held; Merge Shuffle Edit was 0.857 against the paper's 0.959.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/baseline/summary.json#/table3_means/merge_shuffle/edit",
+    "BASELINE_FIDELITY.md"
+   ],
+   "display_values": [
+    "3",
+    "7",
+    "8",
+    "0.857",
+    "0.959"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "The sealed analysis script left out the protocol's sign floor; an amendment written before any evaluation score was read applies it, and the verdict is unchanged.",
+   "label": "actual local execution",
+   "evidence": [
+    "AMENDMENT-1.md",
+    "results/amendment-1/sign_floor.json#/sealed_script_verdict",
+    "results/amendment-1/sign_floor.json#/protocol_verdict"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C10",
+   "text": "A separately written validator recomputed the results from the raw run files: 37 of 37 checks passed and 9 of 9 planted corruptions were rejected.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "37",
+    "9"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A clean rerun reproduced 180 of 180 total NLL values exactly, with the same primary and mechanism verdicts.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/values_compared",
+    "results/rerun.json#/max_relative_difference",
+    "results/rerun.json#/matched",
+    "results/rerun.json#/verdicts"
+   ],
+   "display_values": [
+    "180"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "The separately written merge encoder matched the Hugging Face encoder on 33 of 33 test texts.",
+   "label": "actual local execution",
+   "evidence": [
+    "tests/test_bpe_study.py"
+   ],
+   "display_values": [
+    "33"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The evaluation cohort was 30 prompts, the first five sentences of March 2024 arXiv abstracts (CC0 metadata), 5 in each of 6 categories, fixed before the seal.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/freeze.json",
+    "data/prompts.jsonl"
+   ],
+   "display_values": [
+    "30",
+    "2024",
+    "5",
+    "6"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "The 7B model, the S2ORC prompts, the truncation and random deletion rows and the downstream tasks were not run.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "GAP.md"
+   ],
+   "display_values": [
+    "7"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Per-category medians and bits per byte medians from the protocol's secondary measures are unrun.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md",
+    "results/extension/analysis.json"
+   ],
+   "display_values": []
+  }
+ ],
+ "sizes": [
+  "0.5B",
+  "1.5B"
+ ],
+ "cases": [
+  {
+   "arxiv_id": "2403.00236v1",
+   "category": "cs.CL",
+   "prompt": "We investigate the performance of LLM-based zero-shot stance detection on tweets. Using FlanT5-XXL, an instruction-tuned open-source LLM, with the SemEval 2016 Tasks 6A, 6B, and P-Stance datasets, we study the performance and its variations under different prompts and decoding strategies, as well as the potential biases of the model. We show that the zero-shot approach can match or outperform state-of-the-art benchmarks, including fine-tuned models. We provide various insights into its performance including the sensitivity to instructions and prompts, the decoding strategies, the perplexity of the prompts, and to negations and oppositions present in prompts. Finally, we ensure that the LLM has not been trained on test datasets, and identify a positivity bias which may partially explain the performance differences across decoding strategie",
+   "n_bytes": 850,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 174,
+      "per_token_ppl": 26.089873105107166,
+      "bits_per_byte": 0.963226748060928
+     },
+     "left_to_right": {
+      "n_tokens": 173,
+      "per_token_ppl": 35.73634534150279,
+      "bits_per_byte": 1.050073404664095
+     },
+     "character_level": {
+      "n_tokens": 850,
+      "per_token_ppl": 13577.132871808648,
+      "bits_per_byte": 13.728891232597466,
+      "mean_nll_word_initial": 1.3392089233745503,
+      "mean_nll_word_internal": 11.383129917171305
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 174,
+      "per_token_ppl": 19.30727844963571,
+      "bits_per_byte": 0.8743137489390778
+     },
+     "left_to_right": {
+      "n_tokens": 173,
+      "per_token_ppl": 25.095293872121854,
+      "bits_per_byte": 0.9462784397933437
+     },
+     "character_level": {
+      "n_tokens": 850,
+      "per_token_ppl": 10018.735238183239,
+      "bits_per_byte": 13.2904127742334,
+      "mean_nll_word_initial": 0.8014480576885841,
+      "mean_nll_word_internal": 11.132588913847256
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.254595014689064,
+     "1.5B": 6.251729996376671
+    },
+    "left_to_right": {
+     "0.5B": 0.31462101228966155,
+     "1.5B": 0.26219818686264906
+    }
+   },
+   "delta": {
+    "character_level": -0.002865018312393275,
+    "left_to_right": -0.05242282542701249
+   },
+   "mechanism": -0.28721986236191754
+  },
+  {
+   "arxiv_id": "2403.00241v2",
+   "category": "cs.CL",
+   "prompt": "Writing a scientific article is a challenging task as it is a highly codified and specific genre, consequently proficiency in written communication is essential for effectively conveying research findings and ideas. In this article, we propose an original textual resource on the revision step of the writing process of scientific articles. This new dataset, called CASIMIR, contains the multiple revised versions of 15,646 scientific articles from OpenReview, along with their peer reviews. Pairs of consecutive versions of an article are aligned at sentence-level while keeping paragraph location information as metadata for supporting future revision studies at the discourse level. Each pair of revised sentences is enriched with automatically extracted edits and associated revision intention.",
+   "n_bytes": 798,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 136,
+      "per_token_ppl": 51.20116826370797,
+      "bits_per_byte": 0.9676970626769144
+     },
+     "left_to_right": {
+      "n_tokens": 136,
+      "per_token_ppl": 57.22668534257322,
+      "bits_per_byte": 0.9950523749215302
+     },
+     "character_level": {
+      "n_tokens": 798,
+      "per_token_ppl": 11434.093663223128,
+      "bits_per_byte": 13.48105439292519,
+      "mean_nll_word_initial": 0.8573155145779365,
+      "mean_nll_word_internal": 11.011224636654447
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 136,
+      "per_token_ppl": 29.448243640957855,
+      "bits_per_byte": 0.8316978913404555
+     },
+     "left_to_right": {
+      "n_tokens": 136,
+      "per_token_ppl": 32.65764466351389,
+      "bits_per_byte": 0.8571321330316031
+     },
+     "character_level": {
+      "n_tokens": 798,
+      "per_token_ppl": 14883.224269429715,
+      "bits_per_byte": 13.861399482179536,
+      "mean_nll_word_initial": 0.652542388955316,
+      "mean_nll_word_internal": 11.366855986293467
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 5.40859249399567,
+     "1.5B": 6.225355700045844
+    },
+    "left_to_right": {
+     "0.5B": 0.11125796712825409,
+     "1.5B": 0.10344469844473192
+    }
+   },
+   "delta": {
+    "character_level": 0.8167632060501742,
+    "left_to_right": -0.007813268683522168
+   },
+   "mechanism": -0.5604044752616412
+  },
+  {
+   "arxiv_id": "2403.00867v3",
+   "category": "cs.CL",
+   "prompt": "Large Language Models (LLMs) are becoming a prominent generative AI tool, where the user enters a query and the LLM generates an answer. To reduce harm and misuse, efforts have been made to align these LLMs to human values using advanced training techniques such as Reinforcement Learning from Human Feedback (RLHF). However, recent studies have highlighted the vulnerability of LLMs to adversarial jailbreak attempts aiming at subverting the embedded safety guardrails. To address this challenge, this paper defines and investigates the Refusal Loss of LLMs and then proposes a method called Gradient Cuff to detect jailbreak attempts. Gradient Cuff exploits the unique properties observed in the refusal loss landscape, including functional values and its smoothness, to design an effective two-step detection strategy.",
+   "n_bytes": 821,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 157,
+      "per_token_ppl": 23.051577558853502,
+      "bits_per_byte": 0.865659673884131
+     },
+     "left_to_right": {
+      "n_tokens": 155,
+      "per_token_ppl": 34.931049598953955,
+      "bits_per_byte": 0.9678415391456903
+     },
+     "character_level": {
+      "n_tokens": 821,
+      "per_token_ppl": 20789.96356126562,
+      "bits_per_byte": 14.343599609124885,
+      "mean_nll_word_initial": 0.898147737838491,
+      "mean_nll_word_internal": 11.753685673426466
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 157,
+      "per_token_ppl": 19.11706201750342,
+      "bits_per_byte": 0.8140266259139447
+     },
+     "left_to_right": {
+      "n_tokens": 155,
+      "per_token_ppl": 30.29801536419583,
+      "bits_per_byte": 0.9290846107118496
+     },
+     "character_level": {
+      "n_tokens": 821,
+      "per_token_ppl": 25910.902424937718,
+      "bits_per_byte": 14.66127164212691,
+      "mean_nll_word_initial": 0.7782118342966385,
+      "mean_nll_word_internal": 12.04200447599093
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.804491420313777,
+     "1.5B": 7.211837866519842
+    },
+    "left_to_right": {
+     "0.5B": 0.41564189917423944,
+     "1.5B": 0.4605009751947384
+    }
+   },
+   "delta": {
+    "character_level": 0.4073464462060645,
+    "left_to_right": 0.04485907602049899
+   },
+   "mechanism": -0.4082547061063174
+  },
+  {
+   "arxiv_id": "2403.00252v2",
+   "category": "cs.CL",
+   "prompt": "Keyphrase generation has primarily been explored within the context of academic research articles, with a particular focus on scientific domains and the English language. In this work, we present EUROPA, a dataset for multilingual keyphrase generation in the legal domain. It is derived from legal judgments from the Court of Justice of the European Union (EU), and contains instances in all 24 EU official languages. We run multilingual models on our corpus and analyze the results, showing room for improvement on a domain-specific multilingual corpus such as the one we present.",
+   "n_bytes": 581,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 110,
+      "per_token_ppl": 21.607950438813607,
+      "bits_per_byte": 0.839387153853076
+     },
+     "left_to_right": {
+      "n_tokens": 113,
+      "per_token_ppl": 22.546162284159493,
+      "bits_per_byte": 0.8742057275290932
+     },
+     "character_level": {
+      "n_tokens": 581,
+      "per_token_ppl": 17716.88574858832,
+      "bits_per_byte": 14.112837410647574,
+      "mean_nll_word_initial": 0.9809418068482325,
+      "mean_nll_word_internal": 11.701222081479287
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 110,
+      "per_token_ppl": 13.145206080011414,
+      "bits_per_byte": 0.7036336213221389
+     },
+     "left_to_right": {
+      "n_tokens": 113,
+      "per_token_ppl": 15.12816633534699,
+      "bits_per_byte": 0.7622472814606797
+     },
+     "character_level": {
+      "n_tokens": 581,
+      "per_token_ppl": 7980.943470187316,
+      "bits_per_byte": 12.962343589919668,
+      "mean_nll_word_initial": 0.8229466114157381,
+      "mean_nll_word_internal": 10.76433810010646
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.70921213805347,
+     "1.5B": 6.4087547772983795
+    },
+    "left_to_right": {
+     "0.5B": 0.042503541672197276,
+     "1.5B": 0.14050119098943936
+    }
+   },
+   "delta": {
+    "character_level": -0.30045736075509044,
+    "left_to_right": 0.09799764931724209
+   },
+   "mechanism": 0.7788887859403321
+  },
+  {
+   "arxiv_id": "2403.00260v1",
+   "category": "cs.CL",
+   "prompt": "This paper investigates the use of large language models (LLMs) for extracting sample lists of polymer nanocomposites (PNCs) from full-length materials science research papers. The challenge lies in the complex nature of PNC samples, which have numerous attributes scattered throughout the text. The complexity of annotating detailed information on PNCs limits the availability of data, making conventional document-level relation extraction techniques impractical due to the challenge in creating comprehensive named entity span annotations. To address this, we introduce a new benchmark and an evaluation technique for this task and explore different prompting strategies in a zero-shot manner. We also incorporate self-consistency to improve the performance.",
+   "n_bytes": 761,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 132,
+      "per_token_ppl": 26.98710024973797,
+      "bits_per_byte": 0.8246440792879869
+     },
+     "left_to_right": {
+      "n_tokens": 130,
+      "per_token_ppl": 37.29941151956832,
+      "bits_per_byte": 0.8919060779249863
+     },
+     "character_level": {
+      "n_tokens": 761,
+      "per_token_ppl": 19263.13083454231,
+      "bits_per_byte": 14.233554582854783,
+      "mean_nll_word_initial": 1.1040080996338002,
+      "mean_nll_word_internal": 11.522502534056548
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 132,
+      "per_token_ppl": 18.375570507560496,
+      "bits_per_byte": 0.728466047413201
+     },
+     "left_to_right": {
+      "n_tokens": 130,
+      "per_token_ppl": 26.042436146299252,
+      "bits_per_byte": 0.803367970968542
+     },
+     "character_level": {
+      "n_tokens": 761,
+      "per_token_ppl": 24633.510597168046,
+      "bits_per_byte": 14.58833462493457,
+      "mean_nll_word_initial": 1.0206975355467274,
+      "mean_nll_word_internal": 11.830661487672478
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.5705892451435215,
+     "1.5B": 7.200840921691
+    },
+    "left_to_right": {
+     "0.5B": 0.3236185662616822,
+     "1.5B": 0.3487052743223895
+    }
+   },
+   "delta": {
+    "character_level": 0.6302516765474788,
+    "left_to_right": 0.02508670806070734
+   },
+   "mechanism": -0.39146951770300276
+  },
+  {
+   "arxiv_id": "2403.00552v3",
+   "category": "math.PR",
+   "prompt": "We consider a degenerated Fokker-Planck type differential operator associated to an adaptive Langevin dynamic. We prove Eyring-Kramers formulas for the bottom of the spectrum of this operator in the low temperature regime. The main ingredients are resolvent estimates obtained via hypocoercive techniques and the construction of sharp Gaussian quasimodes through an adaptation of the WKB method.",
+   "n_bytes": 395,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 80,
+      "per_token_ppl": 27.58027219016469,
+      "bits_per_byte": 0.9692283118563751
+     },
+     "left_to_right": {
+      "n_tokens": 75,
+      "per_token_ppl": 212.96536578409678,
+      "bits_per_byte": 1.4685712055926192
+     },
+     "character_level": {
+      "n_tokens": 395,
+      "per_token_ppl": 47059.115193187885,
+      "bits_per_byte": 15.522186574773787,
+      "mean_nll_word_initial": 1.3616699175756486,
+      "mean_nll_word_internal": 12.4754679038853
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 80,
+      "per_token_ppl": 17.17582196140475,
+      "bits_per_byte": 0.830847035301122
+     },
+     "left_to_right": {
+      "n_tokens": 75,
+      "per_token_ppl": 186.94758545452993,
+      "bits_per_byte": 1.4328778533756956
+     },
+     "character_level": {
+      "n_tokens": 395,
+      "per_token_ppl": 43989.74108673889,
+      "bits_per_byte": 15.424879489459068,
+      "mean_nll_word_initial": 0.8425836394556233,
+      "mean_nll_word_internal": 12.490504583198867
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 7.442059118999407,
+     "1.5B": 7.848209033617393
+    },
+    "left_to_right": {
+     "0.5B": 2.04402880910522,
+     "1.5B": 2.3873255909004367
+    }
+   },
+   "delta": {
+    "character_level": 0.4061499146179859,
+    "left_to_right": 0.3432967817952166
+   },
+   "mechanism": -0.5341229574335927
+  },
+  {
+   "arxiv_id": "2403.00619v2",
+   "category": "math.PR",
+   "prompt": "For a Markov chain $Y$ with values in a Polish space, consider the entrance chain, obtained by sampling $Y$ at the moments when it enters a fixed set $A$ from its complement $A^c$. Similarly, consider the exit chain, obtained by sampling $Y$ at the exit times from $A^c$ to $A$. We use the method of inducing from ergodic theory to study invariant measures of these two types of Markov chains in the case when the initial chain $Y$ has a known invariant measure. We give explicit formulas for invariant measures of the entrance and exit chains under certain recurrence-type assumptions on $A$ and $A^c$, which apply even for transient chains. Then we study uniqueness and ergodicity of these invariant measures assuming that $Y$ is topologically recurrent, topologically irreducible, and weak Feller.",
+   "n_bytes": 800,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 178,
+      "per_token_ppl": 11.476719145265866,
+      "bits_per_byte": 0.7833420377645985
+     },
+     "left_to_right": {
+      "n_tokens": 180,
+      "per_token_ppl": 14.608591955374845,
+      "bits_per_byte": 0.8704676758530577
+     },
+     "character_level": {
+      "n_tokens": 800,
+      "per_token_ppl": 5584.013472756457,
+      "bits_per_byte": 12.447086707057696,
+      "mean_nll_word_initial": 0.7906434476622436,
+      "mean_nll_word_internal": 10.679627182072304
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 178,
+      "per_token_ppl": 9.482253604525763,
+      "bits_per_byte": 0.7220636702631275
+     },
+     "left_to_right": {
+      "n_tokens": 180,
+      "per_token_ppl": 13.111951882298584,
+      "bits_per_byte": 0.8353823760234442
+     },
+     "character_level": {
+      "n_tokens": 800,
+      "per_token_ppl": 8576.28942026911,
+      "bits_per_byte": 13.06613787727465,
+      "mean_nll_word_initial": 0.66448413256236,
+      "mean_nll_word_internal": 11.254102426414816
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.187342495876088,
+     "1.5B": 6.8073346204285095
+    },
+    "left_to_right": {
+     "0.5B": 0.24128928440993924,
+     "1.5B": 0.32410216167749306
+    }
+   },
+   "delta": {
+    "character_level": 0.6199921245524216,
+    "left_to_right": 0.08281287726755382
+   },
+   "mechanism": -0.7006345594423956
+  },
+  {
+   "arxiv_id": "2403.00637v1",
+   "category": "math.PR",
+   "prompt": "We survey recent developments in the field of complexity of pathwise approximation in $p$-th mean of the solution of a stochastic differential equation at the final time based on finitely many evaluations of the driving Brownian motion. First, we briefly review the case of equations with globally Lipschitz continuous coefficients, for which an error rate of at least $1/2$ in terms of the number of evaluations of the driving Brownian motion is always guaranteed by using the equidistant Euler-Maruyama scheme. Then we illustrate that giving up the global Lipschitz continuity of the coefficients may lead to a non-polynomial decay of the error for the Euler-Maruyama scheme or even to an arbitrary slow decay of the smallest possible error that can be achieved on the basis of finitely many evaluations of the driving Brownian motion. Finally, we turn to recent positive results for equations with a drift coefficient that is not globally Lipschitz continuous. Here we focus on scalar equations with a Lipschitz continuous diffusion coefficient and a drift coefficient that satisfies piecewise smoothness assumptions or has fractional Sobolev regularity and we present corresponding complexity results.",
+   "n_bytes": 1205,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 232,
+      "per_token_ppl": 11.738993587597381,
+      "bits_per_byte": 0.6841086663158846
+     },
+     "left_to_right": {
+      "n_tokens": 230,
+      "per_token_ppl": 20.445126704951562,
+      "bits_per_byte": 0.8309938362509827
+     },
+     "character_level": {
+      "n_tokens": 1205,
+      "per_token_ppl": 4750.850492014979,
+      "bits_per_byte": 12.213970090900963,
+      "mean_nll_word_initial": 0.684734269682997,
+      "mean_nll_word_internal": 10.042538978299312
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 232,
+      "per_token_ppl": 8.730332108751554,
+      "bits_per_byte": 0.6018593165057228
+     },
+     "left_to_right": {
+      "n_tokens": 230,
+      "per_token_ppl": 14.54035107947424,
+      "bits_per_byte": 0.7371433574291351
+     },
+     "character_level": {
+      "n_tokens": 1205,
+      "per_token_ppl": 8200.165285791923,
+      "bits_per_byte": 13.001437274220748,
+      "mean_nll_word_initial": 0.5346693062393243,
+      "mean_nll_word_internal": 10.729354477651091
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.003162846303038,
+     "1.5B": 6.845106178485587
+    },
+    "left_to_right": {
+     "0.5B": 0.5548284655053384,
+     "1.5B": 0.5101242062148805
+    }
+   },
+   "delta": {
+    "character_level": 0.8419433321825487,
+    "left_to_right": -0.04470425929045785
+   },
+   "mechanism": -0.8368804627954515
+  },
+  {
+   "arxiv_id": "2403.00659v2",
+   "category": "math.PR",
+   "prompt": "We extend the theoretical framework of proof mining by establishing general logical metatheorems that allow for the extraction of the computational content of theorems with prima facie \"non-computational\" proofs from probability theory, thereby unlocking a major branch of mathematics as a new area of application for these methods. Concretely, we devise proof-theoretically tame logical systems that, for one, allow for the formalization of proofs involving algebras of sets together with probability contents as well as associated Lebesgue integrals on them and which, for another, are amenable to proof-theoretic metatheorems in the style of proof mining that guarantee the extractability of effective and tame bounds from large classes of ineffective existence proofs in probability theory. Moreover, these extractable bounds are guaranteed to be highly uniform in the sense that they will be independent of all parameters relating to the underlying probability space, particularly regarding events or measures of them. As such, these results, in particular, provide the first logical explanation for the success and the observed uniformities of the previous ad hoc case studies of proof mining in these areas and further illustrate their extent. Beyond these systems, we provide extensions for the proof-theoretically tame treatment of $\u03c3$-algebras and associated probability measures using an intensional approach to infinite unions.",
+   "n_bytes": 1440,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 268,
+      "per_token_ppl": 26.178355745785314,
+      "bits_per_byte": 0.8766396467958478
+     },
+     "left_to_right": {
+      "n_tokens": 262,
+      "per_token_ppl": 52.58347656454368,
+      "bits_per_byte": 1.0400922621441688
+     },
+     "character_level": {
+      "n_tokens": 1440,
+      "per_token_ppl": 6926.087675877382,
+      "bits_per_byte": 12.757824935083873,
+      "mean_nll_word_initial": 0.9327703927540116,
+      "mean_nll_word_internal": 10.377880829860569
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 268,
+      "per_token_ppl": 20.448277014041643,
+      "bits_per_byte": 0.8103105402958276
+     },
+     "left_to_right": {
+      "n_tokens": 262,
+      "per_token_ppl": 41.68636475311116,
+      "bits_per_byte": 0.9791346941915571
+     },
+     "character_level": {
+      "n_tokens": 1440,
+      "per_token_ppl": 12636.103969187934,
+      "bits_per_byte": 13.625264092213378,
+      "mean_nll_word_initial": 0.6389132503213154,
+      "mean_nll_word_internal": 11.15282386474645
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 5.578117431059128,
+     "1.5B": 6.426414764555184
+    },
+    "left_to_right": {
+     "0.5B": 0.6974689838677728,
+     "1.5B": 0.7122754656486769
+    }
+   },
+   "delta": {
+    "character_level": 0.8482973334960562,
+    "left_to_right": 0.014806481780904157
+   },
+   "mechanism": -1.0688001773185776
+  },
+  {
+   "arxiv_id": "2403.00670v1",
+   "category": "math.PR",
+   "prompt": "We determine the leading order of the maximum of the random potential associated to a two-dimensional Coulomb gas for general $\u03b2$ and general confinement potential, extending the recent result of Lambert-Lebl\u00e9-Zeitouni. In the case $\u03b2=2$, this corresponds to the (centered) log-characteristic polynomial of either the Ginibre random matrix ensemble for $V(x)=\\frac{|x|^2}{2}$ or a more general normal matrix ensemble. The result on the leading order asymptotics for the maximum of the log-characteristic polynomial is new for random normal matrices. We rely on connections with the classical obstacle problem and the theory of Gaussian Multiplicative Chaos. We make use of a new concentration result for fluctuations of $C^{1,1}$ linear statistics which may be of independent interest.",
+   "n_bytes": 788,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 164,
+      "per_token_ppl": 26.288107757115284,
+      "bits_per_byte": 0.9815729652540814
+     },
+     "left_to_right": {
+      "n_tokens": 163,
+      "per_token_ppl": 32.00298708361654,
+      "bits_per_byte": 1.034291815025552
+     },
+     "character_level": {
+      "n_tokens": 788,
+      "per_token_ppl": 7155.7565697371965,
+      "bits_per_byte": 12.804888594130375,
+      "mean_nll_word_initial": 1.3268370498220126,
+      "mean_nll_word_internal": 10.650476982028787
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 164,
+      "per_token_ppl": 17.416930910107894,
+      "bits_per_byte": 0.8579652756483178
+     },
+     "left_to_right": {
+      "n_tokens": 163,
+      "per_token_ppl": 21.606979803907112,
+      "bits_per_byte": 0.9170664470379117
+     },
+     "character_level": {
+      "n_tokens": 788,
+      "per_token_ppl": 12616.160665096537,
+      "bits_per_byte": 13.622985317433354,
+      "mean_nll_word_initial": 1.072874222236375,
+      "mean_nll_word_internal": 11.410569202464343
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 5.606555766020129,
+     "1.5B": 6.585291089654517
+    },
+    "left_to_right": {
+     "0.5B": 0.19671258442070227,
+     "1.5B": 0.21557362762776577
+    }
+   },
+   "delta": {
+    "character_level": 0.9787353236343881,
+    "left_to_right": 0.0188610432070635
+   },
+   "mechanism": -1.0140550480211938
+  },
+  {
+   "arxiv_id": "2403.00535v1",
+   "category": "astro-ph.GA",
+   "prompt": "Within the 'Medicina/Effelsberg H2O maser monitoring program' we observed U Her and RR Aql at 22-GHz for about two decades between 1990 and 2011, with a gap between 1997 and 2000 in the case of RR Aql. In addition, maps were obtained in the period 1990-1992 of U Her with the Very Large Array. We find that the strongest emission in U Her is located in a shell with boundaries 11-25 AU. The gas crossing time is 8.5 years. We derive lifetimes for individual maser clouds of less than 4 years, based on the absence of detectable line-of-sight velocity drifts of the maser emission.",
+   "n_bytes": 580,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 170,
+      "per_token_ppl": 28.41219735388326,
+      "bits_per_byte": 1.4152319760301204
+     },
+     "left_to_right": {
+      "n_tokens": 170,
+      "per_token_ppl": 33.87615140119929,
+      "bits_per_byte": 1.4896097812766806
+     },
+     "character_level": {
+      "n_tokens": 580,
+      "per_token_ppl": 7986.067468362655,
+      "bits_per_byte": 12.963269544945227,
+      "mean_nll_word_initial": 1.270576545667166,
+      "mean_nll_word_internal": 11.823946287047189
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 170,
+      "per_token_ppl": 14.763673243564845,
+      "bits_per_byte": 1.1384078746249304
+     },
+     "left_to_right": {
+      "n_tokens": 170,
+      "per_token_ppl": 18.083205289764976,
+      "bits_per_byte": 1.2241695651293834
+     },
+     "character_level": {
+      "n_tokens": 580,
+      "per_token_ppl": 9479.11539170903,
+      "bits_per_byte": 13.210536715141926,
+      "mean_nll_word_initial": 1.1033331132225261,
+      "mean_nll_word_internal": 12.119931310028681
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 5.638635198660545,
+     "1.5B": 6.4646766248334675
+    },
+    "left_to_right": {
+     "0.5B": 0.17589273106868353,
+     "1.5B": 0.20281397002626722
+    }
+   },
+   "delta": {
+    "character_level": 0.8260414261729228,
+    "left_to_right": 0.026921238957583693
+   },
+   "mechanism": -0.4632284554261321
+  },
+  {
+   "arxiv_id": "2403.00547v1",
+   "category": "astro-ph.GA",
+   "prompt": "Context: There have been many attempts to identify families of diffuse interstellar bands (DIBs) with perfectly correlating band strengths. Although major efforts have been made to classify broadly based DIB families and important insights have been gained, no family has been identified with sufficient accuracy or statistical significance to prove that a series of selected DIBs originates from the same carrier. This can be attributed in part to the exclusive use of equivalent widths to establish DIB families. Aims: In a change of strategy, we search for DIBs that are highly correlated in both band strength and profile shape. This approach increases the chance of correlating DIBs being members of one family and originating from the same carrier molecule.",
+   "n_bytes": 763,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 144,
+      "per_token_ppl": 20.688221012973614,
+      "bits_per_byte": 0.8248836527039418
+     },
+     "left_to_right": {
+      "n_tokens": 141,
+      "per_token_ppl": 31.917814898590837,
+      "bits_per_byte": 0.9232986730574266
+     },
+     "character_level": {
+      "n_tokens": 763,
+      "per_token_ppl": 17057.498653481853,
+      "bits_per_byte": 14.058118481962014,
+      "mean_nll_word_initial": 0.8336698676960973,
+      "mean_nll_word_internal": 11.574341701387795
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 144,
+      "per_token_ppl": 17.633857702046917,
+      "bits_per_byte": 0.7813889585370369
+     },
+     "left_to_right": {
+      "n_tokens": 141,
+      "per_token_ppl": 26.192235887850916,
+      "bits_per_byte": 0.8705904212172212
+     },
+     "character_level": {
+      "n_tokens": 763,
+      "per_token_ppl": 17142.28430679369,
+      "bits_per_byte": 14.065271749122234,
+      "mean_nll_word_initial": 0.5653513103168315,
+      "mean_nll_word_internal": 11.635423170823433
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.714780684628815,
+     "1.5B": 6.879482669603371
+    },
+    "left_to_right": {
+     "0.5B": 0.4335998095596745,
+     "1.5B": 0.39564223958111233
+    }
+   },
+   "delta": {
+    "character_level": 0.16470198497455613,
+    "left_to_right": -0.037957569978562145
+   },
+   "mechanism": -0.3294000268149043
+  },
+  {
+   "arxiv_id": "2403.00580v1",
+   "category": "astro-ph.GA",
+   "prompt": "This review explores the field of X-shaped radio galaxies (XRGs), a distinctive subset of winged radio sources that are identified by two pairs of jetted lobes which aligned by a significant angle, resulting in an inversion-symmetric structure. These lobes, encompassing active (primary) and passive (secondary) phases, exhibit a diverse range of properties across the multiple frequency bands, posing challenges in discerning their formation mechanism. The proposed mechanisms can broadly be categorized into those related either to a triaxial ambient medium, into which the jet propagates, or to a complex, central AGN mechanism, where the jet is generated. The observed characteristics of XRGs as discovered in the most substantial sample to date, challenge the idea that there is universal process at work that produces the individual sources of XRGs. Instead, the observational and numerical results rather imply the absence of an universal model and infer that distinct mechanisms may be at play for the specific sources.",
+   "n_bytes": 1027,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 195,
+      "per_token_ppl": 30.169339701635003,
+      "bits_per_byte": 0.9332299777804972
+     },
+     "left_to_right": {
+      "n_tokens": 192,
+      "per_token_ppl": 33.85898735010374,
+      "bits_per_byte": 0.9499918683562383
+     },
+     "character_level": {
+      "n_tokens": 1027,
+      "per_token_ppl": 12808.57120763402,
+      "bits_per_byte": 13.644821931995136,
+      "mean_nll_word_initial": 0.8944959253323882,
+      "mean_nll_word_internal": 11.253253312937222
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 195,
+      "per_token_ppl": 22.736571081386675,
+      "bits_per_byte": 0.8557486313253617
+     },
+     "left_to_right": {
+      "n_tokens": 192,
+      "per_token_ppl": 25.889084913149354,
+      "bits_per_byte": 0.877604904425404
+     },
+     "character_level": {
+      "n_tokens": 1027,
+      "per_token_ppl": 19846.716660805894,
+      "bits_per_byte": 14.276612734576522,
+      "mean_nll_word_initial": 0.8647798942245041,
+      "mean_nll_word_internal": 11.789222000116313
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.051043684398721,
+     "1.5B": 6.771819175942907
+    },
+    "left_to_right": {
+     "0.5B": 0.11537830228474233,
+     "1.5B": 0.12984675897834475
+    }
+   },
+   "delta": {
+    "character_level": 0.7207754915441864,
+    "left_to_right": 0.014468456693602416
+   },
+   "mechanism": -0.5656847182869751
+  },
+  {
+   "arxiv_id": "2403.00897v1",
+   "category": "astro-ph.GA",
+   "prompt": "Radio telescopes produce visibility data about celestial objects, but these data are sparse and noisy. As a result, images created on raw visibility data are of low quality. Recent studies have used deep learning models to reconstruct visibility data to get cleaner images. However, these methods rely on a substantial amount of labeled training data, which requires significant labeling effort from radio astronomers. Addressing this challenge, we propose VisRec, a model-agnostic semi-supervised learning approach to the reconstruction of visibility data.",
+   "n_bytes": 557,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 98,
+      "per_token_ppl": 17.59840914824786,
+      "bits_per_byte": 0.7279399733181561
+     },
+     "left_to_right": {
+      "n_tokens": 98,
+      "per_token_ppl": 21.799179973771864,
+      "bits_per_byte": 0.782276107973063
+     },
+     "character_level": {
+      "n_tokens": 557,
+      "per_token_ppl": 25769.592720574128,
+      "bits_per_byte": 14.653382115635178,
+      "mean_nll_word_initial": 0.965916002149223,
+      "mean_nll_word_internal": 11.999119051314633
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 98,
+      "per_token_ppl": 12.071886174373727,
+      "bits_per_byte": 0.6322634863059455
+     },
+     "left_to_right": {
+      "n_tokens": 98,
+      "per_token_ppl": 15.240741812213656,
+      "bits_per_byte": 0.6914298016679629
+     },
+     "character_level": {
+      "n_tokens": 557,
+      "per_token_ppl": 27711.491629328797,
+      "bits_per_byte": 14.758196748554179,
+      "mean_nll_word_initial": 0.5745261153907225,
+      "mean_nll_word_internal": 12.164779407453947
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 7.289141990465403,
+     "1.5B": 7.738723173883669
+    },
+    "left_to_right": {
+     "0.5B": 0.2140638445508758,
+     "1.5B": 0.23309293189038538
+    }
+   },
+   "delta": {
+    "character_level": 0.4495811834182657,
+    "left_to_right": 0.019029087339509587
+   },
+   "mechanism": -0.5570502428978149
+  },
+  {
+   "arxiv_id": "2403.00734v1",
+   "category": "astro-ph.GA",
+   "prompt": "We present the first measurement of HI mass of star-forming galaxies in different large scale structure environments from a blind survey at $z\\sim 0.37$. In particular, we carry out a spectral line stacking analysis considering $2875$ spectra of colour-selected star-forming galaxies undetected in HI at $0.23 < z < 0.49$ in the COSMOS field, extracted from the MIGHTEE-HI Early Science datacubes, acquired with the MeerKAT radio telescope. We stack galaxies belonging to different subsamples depending on three different definitions of large scale structure environment: local galaxy overdensity, position inside the host dark matter halo (central, satellite, or isolated), and cosmic web type (field, filament, or knot). We first stack the full star-forming galaxy sample and find a robust HI detection yielding an average galaxy HI mass of $M_{\\rm HI}=(8.12\\pm 0.75)\\times 10^9\\, {\\rm M}_\\odot$ at $\\sim 11.8\u03c3$. Next, we investigate the different subsamples finding a negligible difference in $M_{\\rm HI}$ as a function of the galaxy overdensity.",
+   "n_bytes": 1050,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 259,
+      "per_token_ppl": 18.480865558111216,
+      "bits_per_byte": 1.0379635708524133
+     },
+     "left_to_right": {
+      "n_tokens": 259,
+      "per_token_ppl": 31.00082566247766,
+      "bits_per_byte": 1.2220445679689924
+     },
+     "character_level": {
+      "n_tokens": 1050,
+      "per_token_ppl": 7605.014378269534,
+      "bits_per_byte": 12.89273526021719,
+      "mean_nll_word_initial": 1.482865321481912,
+      "mean_nll_word_internal": 11.062281065099533
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 259,
+      "per_token_ppl": 11.279991409894187,
+      "bits_per_byte": 0.8622712024439679
+     },
+     "left_to_right": {
+      "n_tokens": 259,
+      "per_token_ppl": 20.685432587768354,
+      "bits_per_byte": 1.0780673284364843
+     },
+     "character_level": {
+      "n_tokens": 1050,
+      "per_token_ppl": 12391.934904706639,
+      "bits_per_byte": 13.597113850278951,
+      "mean_nll_word_initial": 1.322549992744599,
+      "mean_nll_word_internal": 11.735479849715565
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.019827192648513,
+     "1.5B": 7.001770644538017
+    },
+    "left_to_right": {
+     "0.5B": 0.5172779357271087,
+     "1.5B": 0.6063992282735335
+    }
+   },
+   "delta": {
+    "character_level": 0.9819434518895038,
+    "left_to_right": 0.08912129254642487
+   },
+   "mechanism": -0.833514113353345
+  },
+  {
+   "arxiv_id": "2403.12990v1",
+   "category": "q-bio.NC",
+   "prompt": "Neural activity in the visual cortex of blind humans persists in the absence of visual stimuli. However, little is known about the preservation of visual representation capacity in these cortical regions, which could have significant implications for neural interfaces such as visual prostheses. In this work, we present a series of analyses on the shared representations between evoked neural activity in the primary visual cortex (V1) of a blind human with an intracortical visual prosthesis, and latent visual representations computed in deep neural networks (DNNs). In the absence of natural visual input, we examine two alternative forms of inducing neural activity: electrical stimulation and mental imagery. We first quantitatively demonstrate that latent DNN activations are aligned with neural activity measured in blind V1.",
+   "n_bytes": 833,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 153,
+      "per_token_ppl": 15.059806135348646,
+      "bits_per_byte": 0.718646564061882
+     },
+     "left_to_right": {
+      "n_tokens": 150,
+      "per_token_ppl": 23.866319358667585,
+      "bits_per_byte": 0.8241724226990429
+     },
+     "character_level": {
+      "n_tokens": 833,
+      "per_token_ppl": 13240.978545128724,
+      "bits_per_byte": 13.692722124809185,
+      "mean_nll_word_initial": 0.826426651945217,
+      "mean_nll_word_internal": 11.22649776748776
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 153,
+      "per_token_ppl": 11.232911549392025,
+      "bits_per_byte": 0.6409579619237737
+     },
+     "left_to_right": {
+      "n_tokens": 150,
+      "per_token_ppl": 19.280728151737907,
+      "bits_per_byte": 0.7687432710662
+     },
+     "character_level": {
+      "n_tokens": 833,
+      "per_token_ppl": 17703.375171571177,
+      "bits_per_byte": 14.111736817772133,
+      "mean_nll_word_initial": 0.6540274280190415,
+      "mean_nll_word_internal": 11.60963761865266
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.779042385532193,
+     "1.5B": 7.362662587589315
+    },
+    "left_to_right": {
+     "0.5B": 0.46043888371139685,
+     "1.5B": 0.5402580552221465
+    }
+   },
+   "delta": {
+    "character_level": 0.583620202057122,
+    "left_to_right": 0.07981917151074969
+   },
+   "mechanism": -0.5555390750910758
+  },
+  {
+   "arxiv_id": "2403.03134v3",
+   "category": "q-bio.NC",
+   "prompt": "The complexity of visual stimuli plays an important role in many cognitive phenomena, including attention, engagement, memorability, time perception and aesthetic evaluation. Despite its importance, complexity is poorly understood and ironically, previous models of image complexity have been quite complex. There have been many attempts to find handcrafted features that explain complexity, but these features are usually dataset specific, and hence fail to generalise. On the other hand, more recent work has employed deep neural networks to predict complexity, but these models remain difficult to interpret, and do not guide a theoretical understanding of the problem. Here we propose to model complexity using segment-based representations of images.",
+   "n_bytes": 755,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 127,
+      "per_token_ppl": 20.145087411692785,
+      "bits_per_byte": 0.7287539501592968
+     },
+     "left_to_right": {
+      "n_tokens": 127,
+      "per_token_ppl": 22.67645636793265,
+      "bits_per_byte": 0.7574790193411921
+     },
+     "character_level": {
+      "n_tokens": 755,
+      "per_token_ppl": 14867.418872643391,
+      "bits_per_byte": 13.859866582900736,
+      "mean_nll_word_initial": 0.9121210294204855,
+      "mean_nll_word_internal": 11.315574030478952
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 127,
+      "per_token_ppl": 15.030529102772796,
+      "bits_per_byte": 0.6576789855715929
+     },
+     "left_to_right": {
+      "n_tokens": 127,
+      "per_token_ppl": 16.44779987747248,
+      "bits_per_byte": 0.6795463368474539
+     },
+     "character_level": {
+      "n_tokens": 755,
+      "per_token_ppl": 20512.26064374539,
+      "bits_per_byte": 14.324198878670703,
+      "mean_nll_word_initial": 0.609341373306609,
+      "mean_nll_word_internal": 11.76017291591209
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.6039669871147755,
+     "1.5B": 7.2186946602732975
+    },
+    "left_to_right": {
+     "0.5B": 0.11836676409204072,
+     "1.5B": 0.09010831595904456
+    }
+   },
+   "delta": {
+    "character_level": 0.6147276731585221,
+    "left_to_right": -0.02825844813299616
+   },
+   "mechanism": -0.747378541547014
+  },
+  {
+   "arxiv_id": "2403.03414v1",
+   "category": "q-bio.NC",
+   "prompt": "Traditional approaches in mental health research apply General Linear Models (GLM) to describe the longitudinal dynamics of observed psycho-behavioral measurements (questionnaire summary scores). Similarly, GLMs are also applied to characterize relationships between neurobiological measurements (regional fMRI signals) and perceptual stimuli or other regional signals. While these methods are useful for exploring linear correlations among the isolated signals of those constructs (i.e., summary scores or fMRI signals), these classical frameworks fall short in providing insights into the comprehensive system-level dynamics underlying observable changes. Hidden Markov Models (HMM) are a statistical model that enable us to describe the sequential relations among multiple observable constructs, and when applied through the lens of Finite State Automata (FSA), can provide a more integrated and intuitive framework for modeling and understanding the underlying controller (the prescription for how to respond to inputs) that fundamentally defines any system, as opposed to linearly correlating output signals produced by the controller. We present a simple and intuitive HMM processing pipeline vcHMM (See Preliminary Data) that highlights FSA theory and is applicable for both behavioral analysis of questionnaire data and fMRI data.",
+   "n_bytes": 1338,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 233,
+      "per_token_ppl": 29.106373210666778,
+      "bits_per_byte": 0.846891121611944
+     },
+     "left_to_right": {
+      "n_tokens": 233,
+      "per_token_ppl": 43.437138938977505,
+      "bits_per_byte": 0.9474736337175281
+     },
+     "character_level": {
+      "n_tokens": 1338,
+      "per_token_ppl": 13875.366971751897,
+      "bits_per_byte": 13.76023830750412,
+      "mean_nll_word_initial": 0.9770748354316328,
+      "mean_nll_word_internal": 11.122641219461356
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 233,
+      "per_token_ppl": 25.60443614670127,
+      "bits_per_byte": 0.8146853504537769
+     },
+     "left_to_right": {
+      "n_tokens": 233,
+      "per_token_ppl": 37.87861141671376,
+      "bits_per_byte": 0.9130729362051254
+     },
+     "character_level": {
+      "n_tokens": 1338,
+      "per_token_ppl": 19956.856781184862,
+      "bits_per_byte": 14.284596892645066,
+      "mean_nll_word_initial": 1.106017301883994,
+      "mean_nll_word_internal": 11.529512250035394
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.166913225805489,
+     "1.5B": 6.658562438118702
+    },
+    "left_to_right": {
+     "0.5B": 0.400357650220319,
+     "1.5B": 0.3916209867666778
+    }
+   },
+   "delta": {
+    "character_level": 0.491649212313213,
+    "left_to_right": -0.008736663453641214
+   },
+   "mechanism": -0.2779285641216769
+  },
+  {
+   "arxiv_id": "2403.03526v1",
+   "category": "q-bio.NC",
+   "prompt": "Brain-computer interface (BCI) technology facilitates communication between the human brain and computers, primarily utilizing electroencephalography (EEG) signals to discern human intentions. Although EEG-based BCI systems have been developed for paralysis individuals, ongoing studies explore systems for speech imagery and motor imagery (MI). This study introduces FingerNet, a specialized network for fine MI classification, departing from conventional gross MI studies. The proposed FingerNet could extract spatial and temporal features from EEG signals, improving classification accuracy within the same hand. The experimental results demonstrated that performance showed significantly higher accuracy in classifying five finger-tapping tasks, encompassing thumb, index, middle, ring, and little finger movements.",
+   "n_bytes": 819,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 138,
+      "per_token_ppl": 24.293074728098404,
+      "bits_per_byte": 0.7755083040163475
+     },
+     "left_to_right": {
+      "n_tokens": 139,
+      "per_token_ppl": 43.54292295598971,
+      "bits_per_byte": 0.924013336758638
+     },
+     "character_level": {
+      "n_tokens": 819,
+      "per_token_ppl": 17156.502030936048,
+      "bits_per_byte": 14.06646781717466,
+      "mean_nll_word_initial": 1.2461354978084564,
+      "mean_nll_word_internal": 11.28183225757021
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 138,
+      "per_token_ppl": 18.656546712756757,
+      "bits_per_byte": 0.7113335642335542
+     },
+     "left_to_right": {
+      "n_tokens": 139,
+      "per_token_ppl": 29.18504752038802,
+      "bits_per_byte": 0.8260499318578173
+     },
+     "character_level": {
+      "n_tokens": 819,
+      "per_token_ppl": 34612.5505914898,
+      "bits_per_byte": 15.079007636860704,
+      "mean_nll_word_initial": 1.0914084493219853,
+      "mean_nll_word_internal": 12.137952028953547
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.559941188796097,
+     "1.5B": 7.525774514464109
+    },
+    "left_to_right": {
+     "0.5B": 0.583555867096766,
+     "1.5B": 0.4474593922336334
+    }
+   },
+   "delta": {
+    "character_level": 0.9658333256680116,
+    "left_to_right": -0.1360964748631326
+   },
+   "mechanism": -1.0108468198698084
+  },
+  {
+   "arxiv_id": "2403.15413v1",
+   "category": "q-bio.NC",
+   "prompt": "Videogames have been a catalyst for advances in many research fields, such as artificial intelligence, human-computer interaction or virtual reality. Over the years, research in fields such as artificial intelligence has enabled the design of new types of games, while games have often served as a powerful tool for testing and simulation. Can this also happen with neuroscience? What is the current relationship between neuroscience and games research? what can we expect from the future? In this article, we'll try to answer these questions, analysing the current state-of-the-art at the crossroads between neuroscience and games and envisioning future directions.",
+   "n_bytes": 666,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 123,
+      "per_token_ppl": 13.224424514466628,
+      "bits_per_byte": 0.6879750203511459
+     },
+     "left_to_right": {
+      "n_tokens": 121,
+      "per_token_ppl": 17.953549062443987,
+      "bits_per_byte": 0.7569217061507727
+     },
+     "character_level": {
+      "n_tokens": 666,
+      "per_token_ppl": 26161.18717348912,
+      "bits_per_byte": 14.67514039020363,
+      "mean_nll_word_initial": 1.1573926889787203,
+      "mean_nll_word_internal": 12.073301606936889
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 123,
+      "per_token_ppl": 10.069528352721271,
+      "bits_per_byte": 0.6153553712546078
+     },
+     "left_to_right": {
+      "n_tokens": 121,
+      "per_token_ppl": 13.395848674460991,
+      "bits_per_byte": 0.680164269572467
+     },
+     "character_level": {
+      "n_tokens": 666,
+      "per_token_ppl": 16470.034712526875,
+      "bits_per_byte": 14.007555975265667,
+      "mean_nll_word_initial": 0.7167917202740651,
+      "mean_nll_word_internal": 11.605899240645495
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 7.58996672396763,
+     "1.5B": 7.399784062027205
+    },
+    "left_to_right": {
+     "0.5B": 0.3057223529232118,
+     "1.5B": 0.28543098978163917
+    }
+   },
+   "delta": {
+    "character_level": -0.1901826619404252,
+    "left_to_right": -0.02029136314157265
+   },
+   "mechanism": 0.026801397586738385
+  },
+  {
+   "arxiv_id": "2403.01585v2",
+   "category": "econ.EM",
+   "prompt": "Machine learning methods, particularly the double machine learning (DML) estimator (Chernozhukov et al., 2018), are increasingly popular for the estimation of the average treatment effect (ATE). However, datasets often exhibit unbalanced treatment assignments where only a few observations are treated, leading to unstable propensity score estimations. We propose a simple extension of the DML estimator which undersamples data for propensity score modeling and calibrates scores to match the original distribution. The paper provides theoretical results showing that the estimator retains the DML estimator's asymptotic properties. A simulation study illustrates the finite sample performance of the estimator.",
+   "n_bytes": 711,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 129,
+      "per_token_ppl": 14.329076170602924,
+      "bits_per_byte": 0.6968673789944699
+     },
+     "left_to_right": {
+      "n_tokens": 129,
+      "per_token_ppl": 35.21692387122131,
+      "bits_per_byte": 0.9322467118094016
+     },
+     "character_level": {
+      "n_tokens": 711,
+      "per_token_ppl": 17417.667596897667,
+      "bits_per_byte": 14.0882638248594,
+      "mean_nll_word_initial": 1.1221619498875477,
+      "mean_nll_word_internal": 11.432948429587503
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 129,
+      "per_token_ppl": 10.709837653869078,
+      "bits_per_byte": 0.6206632166833926
+     },
+     "left_to_right": {
+      "n_tokens": 129,
+      "per_token_ppl": 23.90840278870664,
+      "bits_per_byte": 0.8308699218404881
+     },
+     "character_level": {
+      "n_tokens": 711,
+      "per_token_ppl": 20483.274219939234,
+      "bits_per_byte": 14.3221587259084,
+      "mean_nll_word_initial": 1.163566727903874,
+      "mean_nll_word_internal": 11.6183650803896
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 7.102949577630403,
+     "1.5B": 7.556201214419557
+    },
+    "left_to_right": {
+     "0.5B": 0.8992359873012084,
+     "1.5B": 0.8030672522888711
+    }
+   },
+   "delta": {
+    "character_level": 0.4532516367891546,
+    "left_to_right": -0.09616873501233725
+   },
+   "mechanism": -0.14401187278577043
+  },
+  {
+   "arxiv_id": "2403.02144v1",
+   "category": "econ.EM",
+   "prompt": "Testing for a mediation effect is important in many disciplines, but is made difficult - even asymptotically - by the influence of nuisance parameters. Classical tests such as likelihood ratio (LR) and Wald (Sobel) tests have very poor power properties in parts of the parameter space, and many attempts have been made to produce improved tests, with limited success. In this paper we show that augmenting the critical region of the LR test can produce a test with much improved behavior everywhere. In fact, we first show that there exists a test of this type that is (asymptotically) exact for certain test levels $\u03b1$, including the common choices $\u03b1=.01,.05,.10.$ The critical region of this exact test has some undesirable properties. We go on to show that there is a very simple class of augmented LR critical regions which provides tests that are nearly exact, and avoid the issues inherent in the exact test.",
+   "n_bytes": 917,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 190,
+      "per_token_ppl": 18.26533441862638,
+      "bits_per_byte": 0.8683717447922173
+     },
+     "left_to_right": {
+      "n_tokens": 189,
+      "per_token_ppl": 23.051547363784227,
+      "bits_per_byte": 0.9330028677119376
+     },
+     "character_level": {
+      "n_tokens": 917,
+      "per_token_ppl": 13180.703910389804,
+      "bits_per_byte": 13.68613979852297,
+      "mean_nll_word_initial": 1.009709189615243,
+      "mean_nll_word_internal": 11.585526363014363
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 190,
+      "per_token_ppl": 13.677183295452256,
+      "bits_per_byte": 0.7819006068010045
+     },
+     "left_to_right": {
+      "n_tokens": 189,
+      "per_token_ppl": 17.59998947077352,
+      "bits_per_byte": 0.8527677239518348
+     },
+     "character_level": {
+      "n_tokens": 917,
+      "per_token_ppl": 17678.67751567372,
+      "bits_per_byte": 14.109722734994808,
+      "mean_nll_word_initial": 0.9187989616254856,
+      "mean_nll_word_internal": 11.974345054492659
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.581504244756232,
+     "1.5B": 7.164385540705256
+    },
+    "left_to_right": {
+     "0.5B": 0.2327279286001258,
+     "1.5B": 0.2521693122534656
+    }
+   },
+   "delta": {
+    "character_level": 0.5828812959490239,
+    "left_to_right": 0.019441383653339805
+   },
+   "mechanism": -0.47972891946805307
+  },
+  {
+   "arxiv_id": "2403.02591v3",
+   "category": "econ.EM",
+   "prompt": "In this paper, we introduce a novel method for predicting intraday instantaneous volatility based on Ito semimartingale models using high-frequency financial data. Several studies have highlighted stylized volatility time series features, such as interday auto-regressive dynamics and the intraday U-shaped pattern. To accommodate these volatility features, we propose an interday-by-intraday instantaneous volatility matrix process that can be decomposed into low-rank conditional expected instantaneous volatility and noise matrices. To predict the low-rank conditional expected instantaneous volatility matrix, we propose the Two-sIde Projected-PCA (TIP-PCA) procedure. We establish asymptotic properties of the proposed estimators and conduct a simulation study to assess the finite sample performance of the proposed prediction method.",
+   "n_bytes": 840,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 151,
+      "per_token_ppl": 20.565063024525795,
+      "bits_per_byte": 0.7841436449990414
+     },
+     "left_to_right": {
+      "n_tokens": 150,
+      "per_token_ppl": 44.71884812858332,
+      "bits_per_byte": 0.9790734147322986
+     },
+     "character_level": {
+      "n_tokens": 840,
+      "per_token_ppl": 12588.122915014945,
+      "bits_per_byte": 13.619775550366802,
+      "mean_nll_word_initial": 0.9572216622036649,
+      "mean_nll_word_internal": 10.96559439075645
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 151,
+      "per_token_ppl": 16.02380239139447,
+      "bits_per_byte": 0.719433141761797
+     },
+     "left_to_right": {
+      "n_tokens": 150,
+      "per_token_ppl": 34.92363648940235,
+      "bits_per_byte": 0.9153806937524618
+     },
+     "character_level": {
+      "n_tokens": 840,
+      "per_token_ppl": 19014.87631928329,
+      "bits_per_byte": 14.2148409346559,
+      "mean_nll_word_initial": 0.7837705754900526,
+      "mean_nll_word_internal": 11.483396033353559
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.416915356268406,
+     "1.5B": 7.078901649717144
+    },
+    "left_to_right": {
+     "0.5B": 0.7768014047765677,
+     "1.5B": 0.7790885970280526
+    }
+   },
+   "delta": {
+    "character_level": 0.6619862934487379,
+    "left_to_right": 0.002287192251484882
+   },
+   "mechanism": -0.6912527293107207
+  },
+  {
+   "arxiv_id": "2403.03240v1",
+   "category": "econ.EM",
+   "prompt": "This study investigates the estimation and the statistical inference about Conditional Average Treatment Effects (CATEs), which have garnered attention as a metric representing individualized causal effects. In our data-generating process, we assume linear models for the outcomes associated with binary treatments and define the CATE as a difference between the expected outcomes of these linear models. This study allows the linear models to be high-dimensional, and our interest lies in consistent estimation and statistical inference for the CATE. In high-dimensional linear regression, one typical approach is to assume sparsity. However, in our study, we do not assume sparsity directly.",
+   "n_bytes": 693,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 122,
+      "per_token_ppl": 18.69719486962033,
+      "bits_per_byte": 0.7437510707116017
+     },
+     "left_to_right": {
+      "n_tokens": 124,
+      "per_token_ppl": 34.12480419327112,
+      "bits_per_byte": 0.9112566507784983
+     },
+     "character_level": {
+      "n_tokens": 693,
+      "per_token_ppl": 15251.978000445499,
+      "bits_per_byte": 13.896708734774695,
+      "mean_nll_word_initial": 0.8962823176560434,
+      "mean_nll_word_internal": 11.352541795228841
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 122,
+      "per_token_ppl": 13.448660620069564,
+      "bits_per_byte": 0.6600658765490535
+     },
+     "left_to_right": {
+      "n_tokens": 124,
+      "per_token_ppl": 23.402850341533192,
+      "bits_per_byte": 0.813893118529027
+     },
+     "character_level": {
+      "n_tokens": 693,
+      "per_token_ppl": 9463.874498950652,
+      "bits_per_byte": 13.208215226794772,
+      "mean_nll_word_initial": 0.7338483064484439,
+      "mean_nll_word_internal": 10.81333442889347
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.704090972935649,
+     "1.5B": 6.55635762574348
+    },
+    "left_to_right": {
+     "0.5B": 0.6016510099263459,
+     "1.5B": 0.5539783054744607
+    }
+   },
+   "delta": {
+    "character_level": -0.1477333471921689,
+    "left_to_right": -0.047672704451885206
+   },
+   "mechanism": 0.37677335512777255
+  },
+  {
+   "arxiv_id": "2403.03299v4",
+   "category": "econ.EM",
+   "prompt": "Researchers frequently estimate treatment effects by regressing outcomes (Y) on treatment (D) and covariates (X). Even without unobserved confounding, the coefficient on D yields a conditional-variance-weighted average of strata-wise effects, not the average treatment effect. Scholars have proposed characterizing the severity of these weights, evaluating resulting biases, or changing investigators' target estimand to the conditional-variance-weighted effect. We aim to demystify these weights, clarifying how they arise, what they represent, and how to avoid them. Specifically, these weights reflect misspecification bias from unmodeled treatment-effect heterogeneity.",
+   "n_bytes": 673,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 130,
+      "per_token_ppl": 26.683446687787086,
+      "bits_per_byte": 0.9151909455214031
+     },
+     "left_to_right": {
+      "n_tokens": 129,
+      "per_token_ppl": 61.97878318728028,
+      "bits_per_byte": 1.1412000384251009
+     },
+     "character_level": {
+      "n_tokens": 673,
+      "per_token_ppl": 11509.46766173027,
+      "bits_per_byte": 13.490533486734412,
+      "mean_nll_word_initial": 1.395745336872722,
+      "mean_nll_word_internal": 10.888362503405792
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 130,
+      "per_token_ppl": 20.90491546401058,
+      "bits_per_byte": 0.8471770275694198
+     },
+     "left_to_right": {
+      "n_tokens": 129,
+      "per_token_ppl": 47.36470306624386,
+      "bits_per_byte": 1.0668358337531931
+     },
+     "character_level": {
+      "n_tokens": 673,
+      "per_token_ppl": 18746.977685398295,
+      "bits_per_byte": 14.194370408238367,
+      "mean_nll_word_initial": 1.215173185657744,
+      "mean_nll_word_internal": 11.505408388661577
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.066881851676966,
+     "1.5B": 6.798803507310354
+    },
+    "left_to_right": {
+     "0.5B": 0.8427487209197415,
+     "1.5B": 0.8178929692699741
+    }
+   },
+   "delta": {
+    "character_level": 0.7319216556333883,
+    "left_to_right": -0.024855751649767388
+   },
+   "mechanism": -0.7976180364707623
+  },
+  {
+   "arxiv_id": "2403.00316v1",
+   "category": "cond-mat.mtrl-sci",
+   "prompt": "Three-dimensional 3rd-order topological insulators (TOTIs) and superconductors (TOTSCs), as the highestorder topological phases hosting zero corner modes in physical dimension, has sparked extensive research interest. However, such topological states have not been discovered in reality due to the lack of experimental schemes of realization. Here, we propose a novel surface Chern-Simons (CS) theory for 3rd-order topological phases, and show that the theory enables a feasible and systematic design of TOTIs and TOTSCs. We show that the emergence of zero Dirac (Majorana) corner modes is entirely captured by an emergent $\\mathbb{Z}_{2}$ CS term that can be further characterized by a novel two-particle Wess-Zumino (WZ) term uncovered here in the surfaces of three-dimensional topological materials. Importantly, our proposed CS term characterization and two-particle WZ term mechanism provide a unique perspective to design TOTIs (TOTSCs) in terms of minimal ingredients, feasibly guiding the search for underlying materials, with promising candidates being discussed.",
+   "n_bytes": 1072,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 227,
+      "per_token_ppl": 21.321342377317876,
+      "bits_per_byte": 0.9347289041954491
+     },
+     "left_to_right": {
+      "n_tokens": 226,
+      "per_token_ppl": 48.47007904758345,
+      "bits_per_byte": 1.1803909438704627
+     },
+     "character_level": {
+      "n_tokens": 1072,
+      "per_token_ppl": 8080.8121173372565,
+      "bits_per_byte": 12.98028457501275,
+      "mean_nll_word_initial": 1.0611454648406882,
+      "mean_nll_word_internal": 10.706838831009845
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 227,
+      "per_token_ppl": 16.384275246457225,
+      "bits_per_byte": 0.8542653629687497
+     },
+     "left_to_right": {
+      "n_tokens": 226,
+      "per_token_ppl": 34.246858738560846,
+      "bits_per_byte": 1.0747437925096786
+     },
+     "character_level": {
+      "n_tokens": 1072,
+      "per_token_ppl": 11586.179806614397,
+      "bits_per_byte": 13.500117339115794,
+      "mean_nll_word_initial": 1.2516124867392997,
+      "mean_nll_word_internal": 11.103749222059305
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 5.937539095431465,
+     "1.5B": 6.561246222410036
+    },
+    "left_to_right": {
+     "0.5B": 0.8212381201074428,
+     "1.5B": 0.7372727964131309
+    }
+   },
+   "delta": {
+    "character_level": 0.6237071269785712,
+    "left_to_right": -0.08396532369431187
+   },
+   "mechanism": -0.20644336915084804
+  },
+  {
+   "arxiv_id": "2403.00335v2",
+   "category": "cond-mat.mtrl-sci",
+   "prompt": "Multilayered metal-dielectric nanostructures display both strong plasmonic behavior and hyperbolic optical dispersion. The latter is responsible for the appearance of two separated radiative and non-radiative channels in the extinction spectrum of these structures. This unique property can open a wealth of opportunities towards the development of multifunctional systems that simultaneously can behave as optimal scatterers and absorbers at different wavelengths, an important feature to achieve multiscale control light-matter interactions in different spectral regions for different types of applications, such as optical computing or detection of thermal radiation. Nevertheless, the temperature dependence of the optical properties of these multilayered systems has never been investigated. In this work we study how radiative and non-radiative processes in hyperbolic meta-antennas can probe temperature changes of the surrounding medium.",
+   "n_bytes": 945,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 167,
+      "per_token_ppl": 21.76208008226681,
+      "bits_per_byte": 0.7852966568116132
+     },
+     "left_to_right": {
+      "n_tokens": 161,
+      "per_token_ppl": 51.62279374546563,
+      "bits_per_byte": 0.969396557344506
+     },
+     "character_level": {
+      "n_tokens": 945,
+      "per_token_ppl": 13413.957580764172,
+      "bits_per_byte": 13.711447324457579,
+      "mean_nll_word_initial": 0.9472726113604804,
+      "mean_nll_word_internal": 10.954890963612216
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 167,
+      "per_token_ppl": 15.00013396533962,
+      "bits_per_byte": 0.6904263293216301
+     },
+     "left_to_right": {
+      "n_tokens": 161,
+      "per_token_ppl": 34.76158280118187,
+      "bits_per_byte": 0.8721977998786421
+     },
+     "character_level": {
+      "n_tokens": 945,
+      "per_token_ppl": 17770.567947082654,
+      "bits_per_byte": 14.117202170164544,
+      "mean_nll_word_initial": 0.622790437110149,
+      "mean_nll_word_internal": 11.338843011472484
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.423882044908921,
+     "1.5B": 7.0772397495593244
+    },
+    "left_to_right": {
+     "0.5B": 0.863794304767612,
+     "1.5B": 0.8404537024073431
+    }
+   },
+   "delta": {
+    "character_level": 0.6533577046504035,
+    "left_to_right": -0.023340602360268914
+   },
+   "mechanism": -0.7084342221105989
+  },
+  {
+   "arxiv_id": "2403.00361v1",
+   "category": "cond-mat.mtrl-sci",
+   "prompt": "Simultaneous control of magnetic anisotropy and magnetoresistance, especially with atomic scale precision, remains a pivotal challenge for realizing advanced spintronic functionalities. Here we demonstrate cooperative continuous control over both magnetoresistance and magnetic anisotropy in highly strained La0.7Sr0.3MnO3 (LSMO) thin films. By inserting varying perovskite buffer layers, compressively strained LSMO films transition from a ferromagnetic insulator with out-of-plane magnetic anisotropy to a metallic state with in-plane anisotropy. Atomic-scale buffer layer insertion enables remarkably acute, precise control to sharply modulate this magnetic phase transformation. A gigantic 10,000% modulation of the colossal magnetoresistance (CMR) and an exceptionally sharp transition from out-of-plane to in-plane magnetic anisotropy are attained in just a few contiguous layers.",
+   "n_bytes": 886,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 184,
+      "per_token_ppl": 16.006987442204792,
+      "bits_per_byte": 0.830830590629773
+     },
+     "left_to_right": {
+      "n_tokens": 185,
+      "per_token_ppl": 45.57687100052846,
+      "bits_per_byte": 1.1505559207500662
+     },
+     "character_level": {
+      "n_tokens": 886,
+      "per_token_ppl": 6923.13025127491,
+      "bits_per_byte": 12.757208775832847,
+      "mean_nll_word_initial": 1.2511794583183038,
+      "mean_nll_word_internal": 10.340394646301865
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 184,
+      "per_token_ppl": 10.948912786375292,
+      "bits_per_byte": 0.7170425410514666
+     },
+     "left_to_right": {
+      "n_tokens": 185,
+      "per_token_ppl": 38.61518650696061,
+      "bits_per_byte": 1.1006239733093213
+     },
+     "character_level": {
+      "n_tokens": 886,
+      "per_token_ppl": 17791.51030214047,
+      "bits_per_byte": 14.11890136418056,
+      "mean_nll_word_initial": 1.18641430308902,
+      "mean_nll_word_internal": 11.483245735393988
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.069597952737849,
+     "1.5B": 7.39323651076818
+    },
+    "left_to_right": {
+     "0.5B": 1.0463750308973787,
+     "1.5B": 1.2604054695016589
+    }
+   },
+   "delta": {
+    "character_level": 1.3236385580303303,
+    "left_to_right": 0.21403043860428017
+   },
+   "mechanism": -1.2076162443214062
+  },
+  {
+   "arxiv_id": "2403.00371v4",
+   "category": "cond-mat.mtrl-sci",
+   "prompt": "In three dimensions, quasi-one-dimensional (Q1D) transport has traditionally been associated with systems featuring a Q1D chain structure. Here, based on first-principle calculations, we go beyond this understanding to show that the Q1D transport can also be realized in certain three-dimensional (3D) altermagnetic (AM) metals with a topological nodal net in momentum space but lacking Q1D chain structure in real space, including the existing compounds $\u03b2$-Fe$_2$(PO$_4$)O, Co$_2$(PO$_4$)O, and LiTi$_2$O$_4$. These materials exhibit an AM ground state and feature an ideal crossed $Z^3$ Weyl nodal line in each spin channel around Fermi level, formed by three straight and flat nodal lines traversing the entire Brillouin zone. These nodal lines eventually lead to an AM $Z^3$ nodal net. Surprisingly, the electronic conductivity $\u03c3_{xx}$ in these topological nodal net metals is dozens of times larger than $\u03c3_{yy}$ and $\u03c3_{zz}$ in the up-spin channel, while $\u03c3_{yy}$ dominates transport in the down-spin channel.",
+   "n_bytes": 1022,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 253,
+      "per_token_ppl": 20.446161333579973,
+      "bits_per_byte": 1.0777894329306463
+     },
+     "left_to_right": {
+      "n_tokens": 253,
+      "per_token_ppl": 24.802675521326627,
+      "bits_per_byte": 1.146774201789553
+     },
+     "character_level": {
+      "n_tokens": 1022,
+      "per_token_ppl": 5360.268635057525,
+      "bits_per_byte": 12.388089589217095,
+      "mean_nll_word_initial": 1.282404264540452,
+      "mean_nll_word_internal": 10.707986510876152
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 253,
+      "per_token_ppl": 13.510607039428303,
+      "bits_per_byte": 0.929817230733781
+     },
+     "left_to_right": {
+      "n_tokens": 253,
+      "per_token_ppl": 18.192805199232755,
+      "bits_per_byte": 1.0360860228688882
+     },
+     "character_level": {
+      "n_tokens": 1022,
+      "per_token_ppl": 8221.009761781563,
+      "bits_per_byte": 13.005099891323942,
+      "mean_nll_word_initial": 1.0610731651905276,
+      "mean_nll_word_internal": 11.324140603124237
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 5.568974216270118,
+     "1.5B": 6.4109732390088014
+    },
+    "left_to_right": {
+     "0.5B": 0.1931563762566233,
+     "1.5B": 0.29755111363739006
+    }
+   },
+   "delta": {
+    "character_level": 0.8419990227386833,
+    "left_to_right": 0.10439473738076677
+   },
+   "mechanism": -0.837485191598009
+  },
+  {
+   "arxiv_id": "2403.00377v1",
+   "category": "cond-mat.mtrl-sci",
+   "prompt": "The quantum theory of atoms in molecules (QTAIM) gives access to well-defined local atomic energies. Due to their locality, these energies are potentially interesting in fitting atomistic machine learning models as they inform about physically relevant properties. However, computationally, quantum-mechanically accurate local energies are notoriously difficult to obtain for large systems. Here, we show that by employing semi-empirical correlations between different components of the total energy, we can obtain well-defined local energies at a moderate cost. We employ this methodology to investigate energetics in noble liquids or argon, krypton, and their mixture.",
+   "n_bytes": 670,
+   "sizes": {
+    "0.5B": {
+     "standard": {
+      "n_tokens": 122,
+      "per_token_ppl": 24.33615733684962,
+      "bits_per_byte": 0.8385277561196031
+     },
+     "left_to_right": {
+      "n_tokens": 121,
+      "per_token_ppl": 46.45740395657869,
+      "bits_per_byte": 1.0001167651315503
+     },
+     "character_level": {
+      "n_tokens": 670,
+      "per_token_ppl": 14820.61827193406,
+      "bits_per_byte": 13.855318013377245,
+      "mean_nll_word_initial": 0.9788249130276117,
+      "mean_nll_word_internal": 11.29796116567616
+     }
+    },
+    "1.5B": {
+     "standard": {
+      "n_tokens": 122,
+      "per_token_ppl": 21.74985336130122,
+      "bits_per_byte": 0.8090118206517017
+     },
+     "left_to_right": {
+      "n_tokens": 121,
+      "per_token_ppl": 39.01706629835497,
+      "bits_per_byte": 0.9546418529009173
+     },
+     "character_level": {
+      "n_tokens": 670,
+      "per_token_ppl": 16689.63996564173,
+      "bits_per_byte": 14.026665212297553,
+      "mean_nll_word_initial": 0.705321111462333,
+      "mean_nll_word_internal": 11.493783545706954
+     }
+    }
+   },
+   "gap": {
+    "character_level": {
+     "0.5B": 6.4118114160484065,
+     "1.5B": 6.642936429059487
+    },
+    "left_to_right": {
+     "0.5B": 0.6465726481386538,
+     "1.5B": 0.5843921323027206
+    }
+   },
+   "delta": {
+    "character_level": 0.23112501301108068,
+    "left_to_right": -0.0621805158359332
+   },
+   "mechanism": -0.46932618159607276
+  }
+ ],
+ "data_sha256": "8fce486cb30312c2c6aee781f865e93fcaccfba27fc98a98e486341e0f69dcac"
+}

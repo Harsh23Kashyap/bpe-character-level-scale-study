@@ -1,0 +1,74 @@
+{
+ "n_prompts": 30,
+ "table3_means": {
+  "standard": {
+   "jaccard": 0.0,
+   "levenshtein": 0.0,
+   "edit": 0.0,
+   "per_token_ppl": 21.925690584849708,
+   "bits_per_byte": 0.8829995326153982,
+   "n_tokens": 163.86666666666667
+  },
+  "left_to_right": {
+   "jaccard": 0.16311025767517146,
+   "levenshtein": 14.666666666666666,
+   "edit": 0.08821787708836036,
+   "per_token_ppl": 37.87582598763721,
+   "bits_per_byte": 1.0390366040732757,
+   "n_tokens": 163.6
+  },
+  "maximal_compression": {
+   "jaccard": 0.12087355757672148,
+   "levenshtein": 11.066666666666666,
+   "edit": 0.06470622226334306,
+   "per_token_ppl": 30.515770477897078,
+   "bits_per_byte": 0.968742450340009,
+   "n_tokens": 162.7
+  },
+  "merge_shuffle": {
+   "jaccard": 0.8905065839198687,
+   "levenshtein": 319.53333333333336,
+   "edit": 0.8565531290391262,
+   "per_token_ppl": 524.1209443797147,
+   "bits_per_byte": 4.1628733762451,
+   "n_tokens": 374.7
+  },
+  "character_level": {
+   "jaccard": 0.9329092640134108,
+   "levenshtein": 772.4666666666667,
+   "edit": 0.9685285213105737,
+   "per_token_ppl": 15046.680534366285,
+   "bits_per_byte": 13.719315390539565,
+   "n_tokens": 797.8666666666667
+  }
+ },
+ "primary": {
+  "endpoint": "median over prompts of bits per byte, character level minus standard",
+  "median": 13.006720576546968,
+  "ci95_bootstrap": [
+   12.73307901902767,
+   13.241864633425914
+  ],
+  "mean": 12.836315857924168,
+  "sd": 0.7917656542232757,
+  "share_positive": 1.0,
+  "margin": 0.05,
+  "verdict": "supported: character level costs more bits per byte than standard"
+ },
+ "per_token_log_ppl_char_minus_standard": {
+  "median": 6.5263483552308905,
+  "share_negative": 0.0
+ },
+ "token_ratio_char_over_standard": {
+  "median": 5.058270676691729
+ },
+ "control_left_to_right_minus_standard": {
+  "log_ppl_median": 0.4413493845585599,
+  "bpb_median": 0.12177678452311719,
+  "same_sign_share": 1.0
+ },
+ "mechanism_internal_minus_initial_nll": {
+  "median": 10.381617033914685,
+  "share_negative": 0.0
+ }
+}

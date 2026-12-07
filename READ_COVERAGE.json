@@ -1,0 +1,57 @@
+{
+  "paper": {
+    "title": "Train It and Forget It: Merge Lists are Unnecessary for BPE Inference in Language Models",
+    "version": "arXiv 2508.06621v1 (LaTeX source bundle and PDF); EMNLP 2025 version (DOI 10.18653/v1/2025.emnlp-main.1775) checked for Tables 1 to 3 and for metric definitions only",
+    "url": "https://arxiv.org/abs/2508.06621v1",
+    "pdf_sha256": "a3d0379176c01ed1ccd8abfc3afd45cfb133d8be389f6393d4d15463dd0d6e12"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Training and Inference for BPE (2.1, 2.2, 2.3, 2.4)",
+    "3 Impact of Training-Inference Mismatch on LM Performance (3.1 setup, 3.2 targeted, 3.3 non-targeted)",
+    "4 Characterizing Bad Tokenization (4.1, 4.2)",
+    "Related Work",
+    "Limitations",
+    "Ethical Considerations",
+    "Conclusion",
+    "Appendix: Algorithm 1, Tables 5 and 6, Figures 4 to 6"
+  ],
+  "pages_total": 14,
+  "pages_read": 11,
+  "pages_skimmed": 3,
+  "pages_read_list": [1, 2, 3, 4, 5, 6, 8, 9, 12, 13, 14],
+  "pages_skimmed_list": [7, 10, 11],
+  "figures_total": 6,
+  "figures_inspected": [
+    "Figure 3: token-level edit distance histograms, 5 encoders (image sections/edit-spread.png)",
+    "Figure 4: Jaccard distance histograms, 9 encoders (image prompt_metrics/...jaccard_distance_1...png)",
+    "Figure 5: Levenshtein distance histograms, 9 encoders (image prompt_metrics/...levenshtein_distance_1...png)",
+    "Figure 6: normalized token-level edit distance histograms, 9 encoders (image prompt_metrics/...edit_distance_1...png)"
+  ],
+  "figures_not_inspected": [
+    "Figure 1: illustration of merge-based encoding (not part of the reproduced result)",
+    "Figure 2: random deletion curves for ARC, MMLU and MT (page 7, skimmed; not part of the reproduced result)"
+  ],
+  "tables_read": ["Table 1", "Table 2", "Table 3", "Table 4", "Table 5", "Table 6"],
+  "code": {
+    "repo": "none released (no repository linked in arXiv v1 or in the EMNLP PDF)",
+    "commit": "",
+    "license": "",
+    "files_read": []
+  },
+  "excluded": [
+    {"path": "pages 10 and 11 (references)", "reason": "skimmed; reference list only"},
+    {"path": "page 7 (Figure 2 and the end of Section 3.3)", "reason": "skimmed; random deletion curves are not part of the reproduced result"}
+  ],
+  "open_questions": [
+    "Vocabulary size: Section 3.1 says the Qwen-2 tokenizer has 151645 tokens; tokenizer.json has 151,643 BPE entries plus 3 added tokens (151,646).",
+    "Table 3 metric definitions are not given: Jaccard over token sets or multisets, and what normalizes the 'Edit' column (Figure 6 calls it token-level edit distance in [0, 1]).",
+    "Table 3 perplexity: model, normalization (per token or per character) and conditioning are not stated; per-token perplexity is not comparable across encodings of different lengths, which may explain why character-level (58.212) is lower than standard (83.798).",
+    "Which truncation setting is the single Truncation row of Table 3; Figures 4 to 6 show three truncation settings and two random deletion seeds.",
+    "Whether the custom encoders reuse the Qwen-2 pretokenizer and byte-level mapping before encoding each pretoken.",
+    "The ARC column: Easy, Challenge or both; prompt format; zero-shot or few-shot; how the answer is read off.",
+    "Appendix Table 6 (Cs to En) gives Left to right COMET 0.632 and Character-level 0.519, while Tables 1 and 2 give 0.633 and 0.520."
+  ]
+}

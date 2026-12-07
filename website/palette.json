@@ -1,0 +1,28 @@
+{
+ "pairs": [
+  {"name": "light ink on paper", "fg": "#22211f", "bg": "#f3f3f0", "kind": "text"},
+  {"name": "light ink-2 on paper", "fg": "#4a4844", "bg": "#f3f3f0", "kind": "text"},
+  {"name": "light ink-3 on paper", "fg": "#5f5c57", "bg": "#f3f3f0", "kind": "text"},
+  {"name": "light ink on galley", "fg": "#22211f", "bg": "#fbfbf9", "kind": "text"},
+  {"name": "light ink-2 on galley", "fg": "#4a4844", "bg": "#fbfbf9", "kind": "text"},
+  {"name": "light ink-3 on galley", "fg": "#5f5c57", "bg": "#fbfbf9", "kind": "text"},
+  {"name": "light blue pencil text on paper", "fg": "#224477", "bg": "#f3f3f0", "kind": "text"},
+  {"name": "light blue pencil text on galley", "fg": "#224477", "bg": "#fbfbf9", "kind": "text"},
+  {"name": "light button text on blue pencil", "fg": "#ffffff", "bg": "#224477", "kind": "text"},
+  {"name": "light rule (borders, chart marks) on paper", "fg": "#8a877f", "bg": "#f3f3f0", "kind": "ui"},
+  {"name": "light rule on galley", "fg": "#8a877f", "bg": "#fbfbf9", "kind": "ui"},
+  {"name": "light focus ring and selected mark on galley", "fg": "#224477", "bg": "#fbfbf9", "kind": "ui"},
+  {"name": "dark ink on paper", "fg": "#ecebe7", "bg": "#191a1c", "kind": "text"},
+  {"name": "dark ink-2 on paper", "fg": "#c4c2bc", "bg": "#191a1c", "kind": "text"},
+  {"name": "dark ink-3 on paper", "fg": "#a8a59f", "bg": "#191a1c", "kind": "text"},
+  {"name": "dark ink on galley", "fg": "#ecebe7", "bg": "#222326", "kind": "text"},
+  {"name": "dark ink-2 on galley", "fg": "#c4c2bc", "bg": "#222326", "kind": "text"},
+  {"name": "dark ink-3 on galley", "fg": "#a8a59f", "bg": "#222326", "kind": "text"},
+  {"name": "dark blue pencil text on paper", "fg": "#a9bde6", "bg": "#191a1c", "kind": "text"},
+  {"name": "dark blue pencil text on galley", "fg": "#a9bde6", "bg": "#222326", "kind": "text"},
+  {"name": "dark button text on blue pencil", "fg": "#191a1c", "bg": "#a9bde6", "kind": "text"},
+  {"name": "dark rule on paper", "fg": "#8c8982", "bg": "#191a1c", "kind": "ui"},
+  {"name": "dark rule on galley", "fg": "#8c8982", "bg": "#222326", "kind": "ui"},
+  {"name": "dark focus ring and selected mark on galley", "fg": "#a9bde6", "bg": "#222326", "kind": "ui"}
+ ]
+}

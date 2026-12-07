@@ -1,0 +1,315 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/extension/0.5B/per_prompt.jsonl": "73a2f513d8e09b656628a40199585d2a573665b7355e8b31474c06a2378e72cb",
+  "results/extension/0.5B/progress.jsonl": "2a908252066f682a1c867bcb913ec2605193aa3eae582648f507af60fe10217c",
+  "results/extension/1.5B/per_prompt.jsonl": "297b7ad87e16a414f9b4336ab10a749c87842bd442286a4032d03cb8ff6ec018",
+  "results/extension/1.5B/progress.jsonl": "e34d5e1aa668952a8a07f3ab553305f8d5ee67e50441a27ea6e23d430228852c",
+  "results/extension/analysis.json": "9d9af9c3a196f0aeaf95d7f49636f752bae07622e657015305e2c436dc123a4a",
+  "results/amendment-1/sign_floor.json": "20f8f64e8a4c146a1a3160baa9b94c782a233e1eb76d3c37b0b95886e9ff694e",
+  "data/prompts.jsonl": "f532036402a1daf346d5baafa6fc1e8df9f9664036642e57b716829be2e4f977",
+  "PROTOCOL.md": "9c0b62dab9ffadca498fce9e7244125e3f982bd5d989633a9745daba3688c5d5",
+  "results/freeze.json": "9b71c0609d2fd3c5000e208c0314881b84ee1751108bf36317a1731b31b902e3"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "prompt ids unique in data/prompts.jsonl",
+   "ok": true,
+   "detail": "347 ids, 347 rows"
+  },
+  {
+   "name": "cohort rule gives 30 prompts, 5 in each of 6 categories",
+   "ok": true,
+   "detail": "{\"astro-ph.GA\": 5, \"cond-mat.mtrl-sci\": 5, \"cs.CL\": 5, \"econ.EM\": 5, \"math.PR\": 5, \"q-bio.NC\": 5}"
+  },
+  {
+   "name": "cohort disjoint from the development slice",
+   "ok": true,
+   "detail": "30 dev ids"
+  },
+  {
+   "name": "0.5B: rows equal the cohort, same order as data/prompts.jsonl",
+   "ok": true,
+   "detail": "30 rows, 30 unique"
+  },
+  {
+   "name": "0.5B: progress.jsonl k and ids match per_prompt.jsonl row order",
+   "ok": true,
+   "detail": "30 progress lines"
+  },
+  {
+   "name": "0.5B: category labels match data/prompts.jsonl",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "0.5B: n_bytes equals the UTF-8 length of the prompt",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "0.5B: per-token perplexity and bits per byte recompute from total NLL, tokens and bytes",
+   "ok": true,
+   "detail": "failing: [] of 90"
+  },
+  {
+   "name": "0.5B: character level has one token per byte",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "0.5B: word-initial and word-internal means are consistent with total NLL (whole implied count)",
+   "ok": true,
+   "detail": "max distance from a whole number 1.14e-13"
+  },
+  {
+   "name": "1.5B: rows equal the cohort, same order as data/prompts.jsonl",
+   "ok": true,
+   "detail": "30 rows, 30 unique"
+  },
+  {
+   "name": "1.5B: progress.jsonl k and ids match per_prompt.jsonl row order",
+   "ok": true,
+   "detail": "30 progress lines"
+  },
+  {
+   "name": "1.5B: category labels match data/prompts.jsonl",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "1.5B: n_bytes equals the UTF-8 length of the prompt",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "1.5B: per-token perplexity and bits per byte recompute from total NLL, tokens and bytes",
+   "ok": true,
+   "detail": "failing: [] of 90"
+  },
+  {
+   "name": "1.5B: character level has one token per byte",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "1.5B: word-initial and word-internal means are consistent with total NLL (whole implied count)",
+   "ok": true,
+   "detail": "max distance from a whole number 1.14e-13"
+  },
+  {
+   "name": "both sizes cover the same prompts",
+   "ok": true,
+   "detail": "30 and 30"
+  },
+  {
+   "name": "token counts and bytes identical across sizes (shared tokenizer)",
+   "ok": true,
+   "detail": "differing: []"
+  },
+  {
+   "name": "implied word-initial count identical across sizes",
+   "ok": true,
+   "detail": "differing: []"
+  },
+  {
+   "name": "primary median equals analysis.json",
+   "ok": true,
+   "detail": "recomputed 0.621850, reported 0.621850"
+  },
+  {
+   "name": "primary bootstrap interval within tolerance",
+   "ok": true,
+   "detail": "recomputed [0.4706, 0.7319], reported [0.4706, 0.7319], tolerance 0.03"
+  },
+  {
+   "name": "interval verdict equals analysis.json",
+   "ok": true,
+   "detail": "recomputed grows, reported grows"
+  },
+  {
+   "name": "n_prompts reported 30",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "gap_char_0.5B_median equals analysis.json",
+   "ok": true,
+   "detail": "recomputed 6.414363386158406, reported 6.414363386158406"
+  },
+  {
+   "name": "gap_char_1.5B_median equals analysis.json",
+   "ok": true,
+   "detail": "recomputed 6.862294424044479, reported 6.862294424044479"
+  },
+  {
+   "name": "share_gap_below_zero_1.5B equals analysis.json",
+   "ok": true,
+   "detail": "recomputed 0.0, reported 0.0"
+  },
+  {
+   "name": "control median equals analysis.json",
+   "ok": true,
+   "detail": "recomputed 0.008378, reported 0.008378"
+  },
+  {
+   "name": "control interval within tolerance",
+   "ok": true,
+   "detail": "recomputed [-0.0241, 0.023]"
+  },
+  {
+   "name": "mechanism median and share positive equal analysis.json",
+   "ok": true,
+   "detail": "recomputed -0.556295 and 0.1"
+  },
+  {
+   "name": "mechanism interval within tolerance",
+   "ok": true,
+   "detail": "recomputed [-0.7045, -0.4357]"
+  },
+  {
+   "name": "mechanism verdict from reported numbers equals recomputed verdict",
+   "ok": true,
+   "detail": "not supported"
+  },
+  {
+   "name": "per-prompt deltas equal sign_floor.json",
+   "ok": true,
+   "detail": "30 reported, 30 recomputed"
+  },
+  {
+   "name": "sign counts equal sign_floor.json",
+   "ok": true,
+   "detail": "recomputed 4 negative, 26 positive, 0 zero"
+  },
+  {
+   "name": "sign test p equals sign_floor.json",
+   "ok": true,
+   "detail": "recomputed 5.948e-05"
+  },
+  {
+   "name": "protocol verdict (interval plus sign floor) equals sign_floor.json",
+   "ok": true,
+   "detail": "recomputed grows"
+  },
+  {
+   "name": "data/prompts.jsonl hash equals PROTOCOL.md and the seal",
+   "ok": true,
+   "detail": "f532036402a1daf346d5baafa6fc1e8df9f9664036642e57b716829be2e4f977"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two 1.5B rows",
+   "rejected": true,
+   "failed_checks": [
+    "1.5B: rows equal the cohort, same order as data/prompts.jsonl",
+    "1.5B: progress.jsonl k and ids match per_prompt.jsonl row order"
+   ]
+  },
+  {
+   "name": "score change: 1.5B character-level total NLL of one prompt up 1%",
+   "rejected": true,
+   "failed_checks": [
+    "1.5B: per-token perplexity and bits per byte recompute from total NLL, tokens and bytes",
+    "1.5B: word-initial and word-internal means are consistent with total NLL (whole implied count)",
+    "implied word-initial count identical across sizes",
+    "per-prompt deltas equal sign_floor.json"
+   ]
+  },
+  {
+   "name": "score change with consistent perplexity and bits per byte",
+   "rejected": true,
+   "failed_checks": [
+    "1.5B: word-initial and word-internal means are consistent with total NLL (whole implied count)",
+    "implied word-initial count identical across sizes",
+    "per-prompt deltas equal sign_floor.json"
+   ]
+  },
+  {
+   "name": "membership change: one 0.5B row relabelled as a development prompt",
+   "rejected": true,
+   "failed_checks": [
+    "0.5B: rows equal the cohort, same order as data/prompts.jsonl",
+    "0.5B: progress.jsonl k and ids match per_prompt.jsonl row order",
+    "0.5B: category labels match data/prompts.jsonl",
+    "0.5B: n_bytes equals the UTF-8 length of the prompt",
+    "both sizes cover the same prompts"
+   ]
+  },
+  {
+   "name": "membership change: last 0.5B row replaced by a duplicate",
+   "rejected": true,
+   "failed_checks": [
+    "0.5B: rows equal the cohort, same order as data/prompts.jsonl",
+    "0.5B: progress.jsonl k and ids match per_prompt.jsonl row order",
+    "both sizes cover the same prompts"
+   ]
+  },
+  {
+   "name": "label flip: category of one 1.5B row",
+   "rejected": true,
+   "failed_checks": [
+    "1.5B: category labels match data/prompts.jsonl"
+   ]
+  },
+  {
+   "name": "label flip: standard and left to right swapped in one 1.5B row",
+   "rejected": true,
+   "failed_checks": [
+    "token counts and bytes identical across sizes (shared tokenizer)",
+    "per-prompt deltas equal sign_floor.json"
+   ]
+  },
+  {
+   "name": "label flip: reported primary verdict",
+   "rejected": true,
+   "failed_checks": [
+    "interval verdict equals analysis.json",
+    "protocol verdict (interval plus sign floor) equals sign_floor.json"
+   ]
+  },
+  {
+   "name": "reported count change: one positive delta counted as negative",
+   "rejected": true,
+   "failed_checks": [
+    "sign counts equal sign_floor.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "n_prompts": 30,
+  "primary_endpoint": 0.6218496257654964,
+  "primary_ci95": [
+   0.47061519786573935,
+   0.7319216556333883
+  ],
+  "interval_verdict": "grows",
+  "protocol_verdict": "grows",
+  "delta_negative": 4,
+  "delta_positive": 26,
+  "delta_zero": 0,
+  "sign_test_p_two_sided": 5.947612226009369e-05,
+  "gap_char_0.5B_median": 6.414363386158406,
+  "gap_char_1.5B_median": 6.862294424044479,
+  "share_gap_below_zero_1.5B": 0.0,
+  "control_median": 0.008377824472543649,
+  "control_ci95": [
+   -0.02409817700501815,
+   0.02297516314854664
+  ],
+  "mechanism_median": -0.5562946589944453,
+  "mechanism_ci95": [
+   -0.7045343907764973,
+   -0.43574158076622477
+  ],
+  "mechanism_share_positive": 0.1,
+  "mechanism_verdict": "not supported"
+ },
+ "not_checked": [
+  "per-token NLL values (not stored in per_prompt.jsonl)",
+  "the word-initial mask itself (only its consistency with total NLL)"
+ ]
+}

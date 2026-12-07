@@ -1,0 +1,13 @@
+started 2026-12-02T02:28:17+0530
+{
+ "n_prompts": 30,
+ "delta_negative": 4,
+ "delta_positive": 26,
+ "delta_zero": 0,
+ "floor": 21,
+ "sign_test_p_two_sided": 5.947612226009369e-05,
+ "sealed_script_verdict": "grows",
+ "protocol_verdict": "grows"
+}
+exit_code 0
+finished 2026-12-02T02:28:17+0530
